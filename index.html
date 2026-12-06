@@ -622,11 +622,11 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       <div class="deb-head">
         <h2 class="h2 reveal d1" data-i18n="dH">This week's <em>debate.</em></h2>
       </div>
-      <div class="deb-q reveal d2" data-i18n="dQ">If you invest from the Gulf, where would you put most of your money?</div>
+      <div class="deb-q reveal d2" data-i18n="dQ">For the long run, which kind of company would you rather own?</div>
       <div class="deb-opts reveal d3" id="debOpts">
-        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">Gulf markets</span><span class="opt-case" data-i18n="dAc">Companies you see every day, in your own currency, with news you can follow up close.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">Dividend stocks</span><span class="opt-case" data-i18n="dAc">Companies that pay out part of their profits regularly, often steadier and more established.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
         <span class="vs" data-i18n="vs">or</span>
-        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Global markets</span><span class="opt-case" data-i18n="dBc">Far more companies and sectors to choose from, spread across many economies.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Growth stocks</span><span class="opt-case" data-i18n="dBc">Companies that put their profits back into the business, aiming to grow bigger over time.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
       </div>
       <p class="deb-note reveal d4" id="debNote"><svg class="finjan" viewBox="0 2 40 28" aria-hidden="true"><path d="M6 6h28l-3.2 15.5A7 7 0 0 1 24 27h-8a7 7 0 0 1-6.8-5.5z"/></svg><span data-i18n="dNote">Everyone gets a vote. Pick a side and see where the room leans.</span></p>
     </div>
@@ -791,8 +791,8 @@ const AR = {
   sNews:'دورية', newsH:'الرسائل', newsP:'اشترك واستلم رسائلنا الدورية: صفقة الكل يتكلم عنها، ورسم بياني يستاهل تحفظه، وفكرة تفكّر فيها.',
   sTpl:'قريباً', tplH:'الأدوات', tplP:'جداول وعروض تقديمية ونماذج مالية للشغل في المالية والاستثمار، مصمّمة للشباب في بداية مشوارهم. ومعها شروحات عملية، مثل بناء نموذج التدفقات النقدية المخصومة خطوة بخطوة، أو تمارين على معدل العائد الداخلي.', tplGo:'نبّهني عند الإطلاق',
   socH:'التواصل الاجتماعي', socP:'لقطات سريعة طول الأسبوع، لما يكون عندك دقيقة.',
-  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'لو تستثمر من الخليج، وين تحط أغلب فلوسك؟',
-  dA:'أسواق الخليج', dAc:'شركات تشوفها كل يوم، وبعملتك، وأخبارها تتابعها عن قرب.', dB:'الأسواق العالمية', dBc:'خيارات أكثر بكثير من الشركات والقطاعات، وموزّعة على اقتصادات كثيرة.',
+  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'على المدى الطويل، أي نوع من الشركات تفضّل تملك؟',
+  dA:'أسهم التوزيعات', dAc:'شركات توزّع جزء من أرباحها بشكل منتظم، وغالباً تكون أثبت وأقدم.', dB:'أسهم النمو', dBc:'شركات ترجّع أرباحها في الشغل نفسه، وهدفها تكبر أكثر مع الوقت.',
   vs:'ولا', dNote:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.',
   eK:'القادم', eH:'المواضيع <em class="gold-text">اللي نناقشها.</em>',
   tMkt:'الأسواق', tFund:'أساسيات', tExp:'شرح', tExp2:'شرح', tIf:'تمويل إسلامي', tPod:'الديوانية · بودكاست',
@@ -818,8 +818,8 @@ const MARQ = [
   ['VAL','Valuation','التقييم']
 ];
 const NOTES = {
-  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked Gulf markets. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked global markets. Good arguments on both sides, and we dig into it in our next newsletter.'},
-  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت أسواق الخليج. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت الأسواق العالمية. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
+  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked dividend stocks. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked growth stocks. Good arguments on both sides, and we dig into it in our next newsletter.'},
+  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت أسهم التوزيعات. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت أسهم النمو. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
 };
 const EN = {};
 document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
