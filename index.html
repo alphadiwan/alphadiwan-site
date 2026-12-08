@@ -486,6 +486,9 @@ section.debate,section.channels,section.rail-sec,section.about{padding-top:110px
 .room-lab{display:flex;justify-content:space-between;margin-top:10px;font-size:.82rem;color:var(--emerald);opacity:.8}
 .room-lab b{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--gold-mute)}
 .deb-note{display:flex;align-items:center;justify-content:center;gap:10px}
+.deb-ep{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.95rem;font-weight:500;color:var(--deep);border-bottom:1px solid currentColor;padding-bottom:2px;text-decoration:none}
+.deb-ep .ic{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#C04A40;align-items:center;justify-content:center}.deb-ep .ic svg{width:14px;height:14px;fill:#EFE2C6}
+.ep .meta .now{color:#C04A40;font-weight:600}.ep-card{text-decoration:none;color:inherit;display:block}
 .finjan{width:22px;height:18px;flex:none;fill:none;stroke:var(--gold-mute);stroke-width:2;stroke-linecap:round;transform-origin:50% 90%}
 .finjan.shake{animation:finjan 1.3s ease-in-out}
 @keyframes finjan{0%{transform:none}10%{transform:translateX(-5px) rotate(-16deg)}22%{transform:translateX(5px) rotate(16deg)}34%{transform:translateX(-5px) rotate(-14deg)}46%{transform:translateX(4px) rotate(12deg)}58%{transform:translateX(-3px) rotate(-9deg)}70%{transform:translateX(2px) rotate(6deg)}84%{transform:translateX(-1px) rotate(-3deg)}100%{transform:none}}
@@ -622,13 +625,14 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       <div class="deb-head">
         <h2 class="h2 reveal d1" data-i18n="dH">This week's <em>debate.</em></h2>
       </div>
-      <div class="deb-q reveal d2" data-i18n="dQ">For the long run, which kind of company would you rather own?</div>
+      <div class="deb-q reveal d2" data-i18n="dQ">Dubai property: is 2026 another 2008?</div>
       <div class="deb-opts reveal d3" id="debOpts">
-        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">Dividend stocks</span><span class="opt-case" data-i18n="dAc">Companies that pay out part of their profits regularly, often steadier and more established.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">2008 again</span><span class="opt-case" data-i18n="dAc">Sales fell more than 40% in months, off-plan still dominates, and a record wave of new homes is landing.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
         <span class="vs" data-i18n="vs">or</span>
-        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Growth stocks</span><span class="opt-case" data-i18n="dBc">Companies that put their profits back into the business, aiming to grow bigger over time.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Just a correction</span><span class="opt-case" data-i18n="dBc">Escrow, tighter lending and three times the residents make this a very different market.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
       </div>
       <p class="deb-note reveal d4" id="debNote"><svg class="finjan" viewBox="0 2 40 28" aria-hidden="true"><path d="M6 6h28l-3.2 15.5A7 7 0 0 1 24 27h-8a7 7 0 0 1-6.8-5.5z"/></svg><span data-i18n="dNote">Everyone gets a vote. Pick a side and see where the room leans.</span></p>
+      <a class="deb-ep reveal d4 ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><span class="ic play"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span data-i18n="dEp">Watch the episode behind this debate</span> <small>↗</small></a>
     </div>
   </section>
 
@@ -648,7 +652,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
             <div class="thumb t2"><span class="play"></span><small data-i18n="th2">Explainer</small><strong data-i18n="th2t">Private equity, explained</strong></div>
             <div class="thumb t3"><span class="play"></span><small data-i18n="th3">Fundamentals</small><strong data-i18n="th3t">IRR, explained</strong></div>
           </div>
-          <div><h3><em data-i18n="ytH">Explainers</em></h3><p data-i18n="ytP">One topic at a time, explained simply in about twelve minutes. Markets, deals and the ideas behind them.</p><span class="go" data-i18n="ytGo">Subscribe on YouTube</span></div>
+          <div><h3><em data-i18n="ytH">Explainers</em></h3><p data-i18n="ytP">One topic at a time, explained simply in about five minutes. Markets, deals and the ideas behind them.</p><span class="go" data-i18n="ytGo">Subscribe on YouTube</span></div>
         </a>
         <div class="card c-pod reveal d1">
           <div class="top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="status" data-i18n="sPod">Coming 2027</span></div>
@@ -692,7 +696,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       <div class="rail-ctrl reveal d2"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <article class="ep"><div class="art"><span class="big" data-i18n="bg1">D</span><span class="tag" data-i18n="tMkt">Markets</span><h3><span data-i18n="e1">Dubai property: 2008 vs today</span></h3></div><div class="meta"><span data-i18n="ep1">Ep. 01</span></div></article>
+      <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg1">D</span><span class="tag" data-i18n="tMkt">Markets</span><h3><span data-i18n="e1">Dubai property: 2008 vs today</span></h3></div><div class="meta"><span data-i18n="ep1">Ep. 01</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg2">%</span><span class="tag" data-i18n="tFund">Fundamentals</span><h3><span data-i18n="e2">IRR: what it tells you, and what it hides</span></h3></div><div class="meta"><span data-i18n="ep2">Ep. 02</span></div></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg3">PE</span><span class="tag" data-i18n="tExp">Explainer</span><h3><span data-i18n="e3">Private equity, explained</span></h3></div><div class="meta"><span data-i18n="ep3">Ep. 03</span></div></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg4">S</span><span class="tag" data-i18n="tIf">Islamic finance</span><h3><span data-i18n="e4">Sukuk vs bonds</span></h3></div><div class="meta"><span data-i18n="ep4">Ep. 04</span></div></article>
@@ -786,14 +790,14 @@ const AR = {
   defType:'اسم', defP:'<ol class="senses"><li>مكان يجتمع فيه الناس للسوالف وتبادل الأفكار.</li><li>سجل للحسابات والبيانات المالية.</li><li>مجموعة أعمال أو أرشيف.</li></ol>',
   lit:'<span class="g">ألفا ديوان يجمع المعاني الثلاثة</span> في منصة رقمية واحدة: مجلس نسولف فيه عن الأسواق والبزنس، وسجل للأرقام المهمّة، ومجموعة من الشروحات والحوارات والأدوات.',
   fK:'المحتوى', fH:'اختار <em class="gold-text">مقعدك.</em>', fP:'شوف الشروحات، أو اسمع السوالف الطويلة، أو اقرأ الرسائل مع قهوة الصبح. على راحتك.',
-  sYt:'يوتيوب', ytH:'الشروحات', ytP:'موضوع واحد في كل حلقة، نشرحه ببساطة في حوالي ١٢ دقيقة. أسواق وصفقات والأفكار اللي وراها.', ytGo:'اشترك على يوتيوب',
+  sYt:'يوتيوب', ytH:'الشروحات', ytP:'موضوع واحد في كل حلقة، نشرحه ببساطة في حوالي ٥ دقايق. أسواق وصفقات والأفكار اللي وراها.', ytGo:'اشترك على يوتيوب',
   sPod:'في ٢٠٢٧', podH:'الديوانية', podP:'بودكاستنا، على اسم جلسات المساء. سوالف طويلة ورايقة مع مستثمرين ومؤسسين وناس جرّبوا بنفسهم.',
   sNews:'دورية', newsH:'الرسائل', newsP:'اشترك واستلم رسائلنا الدورية: صفقة الكل يتكلم عنها، ورسم بياني يستاهل تحفظه، وفكرة تفكّر فيها.',
   sTpl:'قريباً', tplH:'الأدوات', tplP:'جداول وعروض تقديمية ونماذج مالية للشغل في المالية والاستثمار، مصمّمة للشباب في بداية مشوارهم. ومعها شروحات عملية، مثل بناء نموذج التدفقات النقدية المخصومة خطوة بخطوة، أو تمارين على معدل العائد الداخلي.', tplGo:'نبّهني عند الإطلاق',
   socH:'التواصل الاجتماعي', socP:'لقطات سريعة طول الأسبوع، لما يكون عندك دقيقة.',
-  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'على المدى الطويل، أي نوع من الشركات تفضّل تملك؟',
-  dA:'أسهم التوزيعات', dAc:'شركات توزّع جزء من أرباحها بشكل منتظم، وغالباً تكون أثبت وأقدم.', dB:'أسهم النمو', dBc:'شركات ترجّع أرباحها في الشغل نفسه، وهدفها تكبر أكثر مع الوقت.',
-  vs:'ولا', dNote:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.',
+  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'عقار دبي: هل ٢٠٢٦ تكرار لـ٢٠٠٨؟',
+  dA:'تكرار ٢٠٠٨', dAc:'المبيعات نزلت أكثر من ٤٠٪ خلال شهور، والخارطة للحين مسيطرة، وموجة بيوت جديدة قاعدة توصل.', dB:'مجرد تصحيح', dBc:'حساب الضمان وتشديد التمويل وسكان ثلاث أضعاف، يخلّون السوق مختلف تماماً.',
+  vs:'ولا', dEp:'شوف الحلقة اللي فتحت هالنقاش', watchNow:'شوفها الحين ↗', dNote:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.',
   eK:'القادم', eH:'المواضيع <em class="gold-text">اللي نناقشها.</em>',
   tMkt:'الأسواق', tFund:'أساسيات', tExp:'شرح', tExp2:'شرح', tIf:'تمويل إسلامي', tPod:'الديوانية · بودكاست',
   e1:'عقارات دبي: بين ٢٠٠٨ واليوم', e2:'معدل العائد الداخلي: وش يبيّن ووش يخفي', e3:'الملكية الخاصة ببساطة', e4:'الصكوك مقابل السندات', e5:'وش هو الائتمان الخاص؟', e6:'داخل المكتب العائلي',
@@ -818,8 +822,8 @@ const MARQ = [
   ['VAL','Valuation','التقييم']
 ];
 const NOTES = {
-  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked dividend stocks. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked growth stocks. Good arguments on both sides, and we dig into it in our next newsletter.'},
-  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت أسهم التوزيعات. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت أسهم النمو. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
+  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked 2008 again. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked just a correction. Good arguments on both sides, and we dig into it in our next newsletter.'},
+  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت تكرار ٢٠٠٨. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت مجرد تصحيح. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
 };
 const EN = {};
 document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
@@ -830,6 +834,7 @@ function setLang(l){
   const D = l === 'ar' ? AR : EN;
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll('.ep-link').forEach(a => { a.href = l === 'ar' ? a.dataset.hrefAr : a.dataset.hrefEn; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = D[el.dataset.i18nPh]; if (v != null) el.placeholder = v; });
   document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'عربي';
   document.title = l === 'ar' ? 'ألفا ديوان — خلّ نتكلم عن البزنس' : 'Alpha Diwan — Let\'s talk business';
