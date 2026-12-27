@@ -625,11 +625,11 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       <div class="deb-head">
         <h2 class="h2 reveal d1" data-i18n="dH">This week's <em>debate.</em></h2>
       </div>
-      <div class="deb-q reveal d2" data-i18n="dQ">Dubai property: is 2026 another 2008?</div>
+      <div class="deb-q reveal d2" data-i18n="dQ">Buying in Dubai: off-plan or ready?</div>
       <div class="deb-opts reveal d3" id="debOpts">
-        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">2008 again</span><span class="opt-case" data-i18n="dAc">Sales fell more than 40% in months, off-plan still dominates, and a record wave of new homes is landing.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="a"><span class="opt-k">A</span><span class="opt-t" data-i18n="dA">Off-plan</span><span class="opt-case" data-i18n="dAc">Pay in instalments while it's built, often from a lower entry price, but you wait and rely on the developer to deliver.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
         <span class="vs" data-i18n="vs">or</span>
-        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Just a correction</span><span class="opt-case" data-i18n="dBc">Escrow, tighter lending and three times the residents make this a very different market.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
+        <button type="button" class="opt" data-v="b"><span class="opt-k">B</span><span class="opt-t" data-i18n="dB">Ready home</span><span class="opt-case" data-i18n="dBc">More money upfront, but you see exactly what you're buying and can move in or rent it out straight away.</span><span class="opt-res" aria-live="polite"><span class="opt-bar"><i></i></span><b class="opt-pct">0%</b></span></button>
       </div>
       <p class="deb-note reveal d4" id="debNote"><svg class="finjan" viewBox="0 2 40 28" aria-hidden="true"><path d="M6 6h28l-3.2 15.5A7 7 0 0 1 24 27h-8a7 7 0 0 1-6.8-5.5z"/></svg><span data-i18n="dNote">Everyone gets a vote. Pick a side and see where the room leans.</span></p>
       <a class="deb-ep reveal d4 ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><span class="ic play"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span data-i18n="dEp">Watch the episode behind this debate</span> <small>↗</small></a>
@@ -795,8 +795,8 @@ const AR = {
   sNews:'دورية', newsH:'الرسائل', newsP:'اشترك واستلم رسائلنا الدورية: صفقة الكل يتكلم عنها، ورسم بياني يستاهل تحفظه، وفكرة تفكّر فيها.',
   sTpl:'قريباً', tplH:'الأدوات', tplP:'جداول وعروض تقديمية ونماذج مالية للشغل في المالية والاستثمار، مصمّمة للشباب في بداية مشوارهم. ومعها شروحات عملية، مثل بناء نموذج التدفقات النقدية المخصومة خطوة بخطوة، أو تمارين على معدل العائد الداخلي.', tplGo:'نبّهني عند الإطلاق',
   socH:'التواصل الاجتماعي', socP:'لقطات سريعة طول الأسبوع، لما يكون عندك دقيقة.',
-  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'عقار دبي: هل ٢٠٢٦ تكرار لـ٢٠٠٨؟',
-  dA:'تكرار ٢٠٠٨', dAc:'المبيعات نزلت أكثر من ٤٠٪ خلال شهور، والخارطة للحين مسيطرة، وموجة بيوت جديدة قاعدة توصل.', dB:'مجرد تصحيح', dBc:'حساب الضمان وتشديد التمويل وسكان ثلاث أضعاف، يخلّون السوق مختلف تماماً.',
+  dK:'النقاش الحالي', dH:'نقاش <em>هالأسبوع.</em>', dQ:'تشتري في دبي: على الخارطة ولا جاهز؟',
+  dA:'على الخارطة', dAc:'تدفع على دفعات وهو ينبني، وغالباً بسعر دخول أقل، بس تنتظر وتعتمد إن المطوّر يسلّم.', dB:'بيت جاهز', dBc:'تدفع فلوس أكثر من البداية، بس تشوف وش تشتري بالضبط، وتسكن فيه أو تأجّره على طول.',
   vs:'ولا', dEp:'شوف الحلقة اللي فتحت هالنقاش', watchNow:'شوفها الحين ↗', dNote:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.',
   eK:'القادم', eH:'المواضيع <em class="gold-text">اللي نناقشها.</em>',
   tMkt:'الأسواق', tFund:'أساسيات', tExp:'شرح', tExp2:'شرح', tIf:'تمويل إسلامي', tPod:'الديوانية · بودكاست',
@@ -822,8 +822,8 @@ const MARQ = [
   ['VAL','Valuation','التقييم']
 ];
 const NOTES = {
-  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked 2008 again. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked just a correction. Good arguments on both sides, and we dig into it in our next newsletter.'},
-  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت تكرار ٢٠٠٨. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت مجرد تصحيح. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
+  en:{none:'Everyone gets a vote. Pick a side and see where the room leans.', a:'You picked off-plan. Good arguments on both sides, and we dig into it in our next newsletter.', b:'You picked a ready home. Good arguments on both sides, and we dig into it in our next newsletter.'},
+  ar:{none:'الكل له صوت. اختار طرف وشوف وين يميل المجلس.', a:'اخترت على الخارطة. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.', b:'اخترت البيت الجاهز. الطرفين عندهم حجّة، ونتعمّق فيها في رسالتنا الجاية.'}
 };
 const EN = {};
 document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
