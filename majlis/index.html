@@ -18,122 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --abyss:#0C0909;--deep:#171111;--card:#1C1515;--mid:#362929;
-  --gold:#B4443B;--gold-soft:#D9756D;--gold-mute:#7A3D38;
-  --ivory:#EFE2C7;--dim:rgba(239,226,199,.62);--faint:rgba(239,226,199,.38);
-  --line:rgba(180,68,59,.22);--ok:#5FA77A;--bad:#C9564C;
-  --serif:'Cormorant Infant',Georgia,serif;--sans:'Inter',-apple-system,'Segoe UI',sans-serif;--arabic:'IBM Plex Sans Arabic','Inter',sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:var(--abyss);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
-  background-image:radial-gradient(1000px 520px at 50% -180px,rgba(180,68,59,.18),transparent 70%)}
-html[lang=ar] body{font-family:var(--arabic)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;max-width:560px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px}
-.brand svg{width:22px;color:var(--gold)}
-.brand i{width:1px;height:22px;background:rgba(180,68,59,.5)}
-.brand span{font-family:var(--serif);font-weight:300;font-size:1.3rem;line-height:1}
-html[lang=ar] .brand span{font-family:var(--arabic);font-size:1.1rem}
-.lang{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.74rem;letter-spacing:.08em;color:var(--dim)}
-.lang:hover{color:var(--ivory);border-color:var(--gold)}
-
-.hero{text-align:center;padding:14px 0 6px}
-.kicker{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
-html[lang=ar] .kicker{letter-spacing:0;font-size:.85rem}
-h1{margin:8px 0 4px;font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,11vw,3.6rem);line-height:1}
-html[lang=ar] h1{font-family:var(--arabic);font-weight:300}
-.sub{color:var(--dim);margin:0;font-size:.95rem}
-.meta{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:.78rem;color:var(--faint)}
-.meta b{color:var(--ivory);font-weight:500}
-
-.card{background:linear-gradient(180deg,rgba(28,21,21,.92),rgba(18,13,13,.92));border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:18px 0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.hidden{display:none!important}
-
-/* country picker */
-.pick h2{margin:0 0 4px;font-size:1.25rem;font-weight:500;text-align:center}
-.pick p{margin:0 0 16px;text-align:center;color:var(--dim);font-size:.9rem}
-.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.flags button{background:rgba(239,226,199,.03);border:1px solid var(--line);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s}
-.flags button:hover,.flags button.on{border-color:var(--gold);background:rgba(180,68,59,.12)}
-.flags .f{font-size:2rem;line-height:1}
-.flags small{font-size:.8rem;color:var(--dim)}
-
-/* game */
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
-.chip{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
-html[lang=ar] .chip{letter-spacing:0;font-size:.8rem}
-.dots{display:flex;gap:6px}
-.dots span{width:9px;height:9px;border-radius:50%;background:var(--mid)}
-.dots span.now{background:var(--ivory)}
-.dots span.r{background:var(--ok)}.dots span.w{background:var(--bad)}
-.timer{height:3px;background:var(--mid);border-radius:3px;overflow:hidden;margin-bottom:18px}
-.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transform-origin:left;transition:transform .25s linear}
-html[dir=rtl] .timer i{transform-origin:right}
-.q{font-size:1.28rem;line-height:1.45;font-weight:500;margin:0 0 18px;min-height:3.6em}
-.opts{display:grid;gap:10px}
-.opts button{text-align:start;background:rgba(239,226,199,.035);border:1px solid rgba(239,226,199,.1);border-radius:14px;padding:14px 16px;font-size:1rem;transition:all .18s var(--ease);display:flex;align-items:center;gap:12px}
-.opts button:hover:not(:disabled){border-color:var(--gold);background:rgba(180,68,59,.1)}
-.opts button .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:.75rem;color:var(--dim)}
-.opts button:disabled{cursor:default}
-.opts button.right{border-color:var(--ok);background:rgba(95,167,122,.16)}
-.opts button.wrong{border-color:var(--bad);background:rgba(201,86,76,.16)}
-.opts button.fade{opacity:.45}
-.fact{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(239,226,199,.04);color:var(--dim);font-size:.92rem}
-.fact b{color:var(--ivory);font-weight:500}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;border:0;font-weight:600;font-size:.9rem;color:var(--deep);background:linear-gradient(135deg,#D76057,#9D4039);box-shadow:0 10px 26px rgba(180,68,59,.25);transition:transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ghost{color:var(--ivory);background:rgba(239,226,199,.04);box-shadow:inset 0 0 0 1px rgba(180,68,59,.5)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
-
-/* result */
-.res{text-align:center}
-.score{font-family:var(--serif);font-size:4.4rem;line-height:1;color:var(--gold-soft);margin:4px 0}
-html[lang=ar] .score{font-family:var(--arabic);font-weight:300}
-.grid{font-size:1.7rem;letter-spacing:4px;margin:6px 0 2px}
-.verdict{color:var(--dim);margin:6px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
-.stats div{border:1px solid var(--line);border-radius:12px;padding:10px 4px}
-.stats b{display:block;font-size:1.4rem;font-weight:500}
-.stats small{color:var(--faint);font-size:.74rem}
-.next{margin-top:14px;font-size:.85rem;color:var(--faint)}
-.next b{color:var(--ivory);font-variant-numeric:tabular-nums;font-weight:500}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ivory);color:var(--deep);padding:10px 18px;border-radius:999px;font-size:.88rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s}
-.toast.show{opacity:1}
-
-/* league */
-.lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.lg-head h2{margin:0;font-size:1.15rem;font-weight:500}
-.tabs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.tabs button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:.78rem;color:var(--dim)}
-.tabs button.on{background:rgba(180,68,59,.25);color:var(--ivory)}
-.lg-note{margin:0 0 12px;color:var(--faint);font-size:.8rem}
-.lg-row{display:grid;grid-template-columns:22px 34px 1fr auto;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid rgba(239,226,199,.06)}
-.lg-row.mine{background:rgba(180,68,59,.08);border-radius:10px}
-.lg-row .n{color:var(--faint);font-size:.85rem;text-align:center}
-.lg-row .f{font-size:1.5rem}
-.lg-row .bar{height:5px;border-radius:5px;background:var(--mid);margin-top:5px;overflow:hidden}
-.lg-row .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
-.lg-row .nm{font-size:.95rem}
-.lg-row .v{text-align:end}
-.lg-row .v b{font-weight:500;font-variant-numeric:tabular-nums}
-.lg-row .v small{display:block;color:var(--faint);font-size:.72rem}
-
-.soon{display:flex;gap:14px;align-items:center}
-.soon .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(180,68,59,.14);font-size:1.4rem}
-.soon h3{margin:0;font-size:1rem;font-weight:500}
-.soon p{margin:2px 0 0;color:var(--dim);font-size:.86rem}
-footer{text-align:center;color:var(--faint);font-size:.78rem;padding:10px 18px 40px}
-footer a{color:var(--dim);border-bottom:1px solid var(--line)}
-.err{text-align:center;color:var(--dim)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="/majlis/majlis.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ad-mark" viewBox="506.0 117.0 1503.0 1915.0"><path id="mark-path" fill-rule="evenodd" d="M993.50,2000.86C942.50,1997.98 890.28,1986.41 841.50,1967.17C823.48,1960.06 791.59,1944.06 772.50,1932.56C692.36,1884.25 628.93,1814.93 585.66,1728.37C556.46,1669.93 540.96,1611.30 537.99,1548.00C534.69,1477.79 551.25,1404.64 586.74,1332.68C599.61,1306.56 607.31,1293.01 621.51,1271.50C643.59,1238.03 662.67,1214.47 691.48,1185.12C738.55,1137.16 787.86,1101.15 847.23,1071.40C909.38,1040.25 968.99,1022.78 1038.50,1015.35C1061.26,1012.92 1114.83,1012.93 1135.00,1015.37C1164.39,1018.92 1174.64,1020.76 1200.00,1027.04C1258.85,1041.60 1319.62,1073.44 1369.50,1115.86C1384.33,1128.47 1415.96,1160.61 1428.69,1176.00C1461.13,1215.22 1491.10,1263.16 1509.94,1305.96C1513.68,1314.46 1517.17,1321.56 1517.71,1321.74C1520.92,1322.81 1532.02,1199.28 1534.98,1129.50C1538.43,1048.12 1538.72,931.05 1536.01,713.75C1533.88,542.89 1533.02,477.44 1531.99,407.43C1531.40,367.20 1530.82,331.97 1530.71,321.54L1530.50,302.57L1537.63,297.54C1541.55,294.77 1551.90,287.51 1560.63,281.41C1620.88,239.29 1652.70,216.95 1657.40,213.46C1659.66,211.79 1666.45,207.07 1672.50,202.97C1678.55,198.87 1687.55,192.60 1692.50,189.04C1697.45,185.47 1707.12,178.69 1714.00,173.97C1720.88,169.24 1732.19,161.47 1739.15,156.69C1746.11,151.91 1752.34,148.00 1752.98,148.00C1753.73,148.00 1753.96,149.01 1753.63,150.75C1753.34,152.26 1752.84,162.95 1752.53,174.50C1752.22,186.05 1751.53,204.73 1751.00,216.00C1750.48,227.27 1749.59,252.48 1749.03,272.00C1748.09,305.16 1747.56,324.29 1745.01,476.01C1744.47,512.73 1743.56,576.90 1743.00,618.65C1740.82,780.62 1739.57,843.79 1736.94,926.79C1734.07,1013.94 1729.36,1070.03 1726.01,1094.50C1725.41,1098.90 1724.51,1105.88 1724.00,1110.00C1723.49,1114.12 1722.58,1121.10 1721.97,1125.50C1721.37,1129.90 1720.46,1136.42 1719.97,1140.00C1716.94,1161.99 1706.97,1215.69 1698.99,1253.00C1694.72,1273.00 1683.85,1314.60 1676.13,1340.50C1674.50,1346.00 1671.96,1354.55 1670.50,1359.50C1660.11,1394.65 1635.07,1462.26 1620.38,1494.78C1619.07,1497.68 1618.00,1500.23 1618.00,1500.44C1618.00,1500.65 1615.94,1505.22 1613.42,1510.61C1610.90,1516.00 1608.81,1521.10 1608.77,1521.95C1608.73,1522.80 1610.79,1528.79 1613.35,1535.25C1615.91,1541.71 1620.07,1552.29 1622.59,1558.75C1625.12,1565.21 1627.99,1572.30 1628.98,1574.50C1629.97,1576.70 1631.70,1580.56 1632.83,1583.08C1633.97,1585.60 1635.84,1590.06 1637.00,1593.00C1639.40,1599.10 1642.70,1606.52 1650.88,1624.25C1652.60,1627.96 1655.40,1634.04 1657.10,1637.75C1661.17,1646.60 1683.97,1692.25 1687.77,1699.14C1689.39,1702.09 1692.20,1707.20 1694.00,1710.50C1703.60,1728.04 1715.27,1747.81 1723.53,1760.50C1726.39,1764.90 1730.42,1771.20 1732.49,1774.50C1741.08,1788.26 1758.27,1811.42 1772.92,1828.99C1781.93,1839.80 1811.70,1870.51 1820.50,1878.07C1838.38,1893.45 1845.90,1899.02 1864.17,1910.43C1885.27,1923.60 1902.15,1931.54 1927.00,1939.97C1937.79,1943.63 1960.95,1948.62 1971.75,1949.61C1975.74,1949.98 1978.99,1950.55 1978.99,1950.89C1978.96,1951.98 1964.74,1960.77 1956.20,1964.98C1938.66,1973.61 1920.96,1979.26 1899.00,1983.22C1882.31,1986.24 1847.69,1986.47 1830.00,1983.68C1800.19,1978.99 1775.90,1970.90 1748.50,1956.54C1682.27,1921.84 1624.71,1861.91 1572.20,1773.00C1555.43,1744.61 1524.40,1680.10 1513.39,1650.73C1511.80,1646.49 1509.98,1643.02 1509.35,1643.01C1508.71,1643.00 1506.95,1645.14 1505.44,1647.75C1501.46,1654.62 1480.25,1686.80 1467.06,1706.00C1392.49,1814.55 1312.34,1895.44 1233.50,1941.71C1181.10,1972.47 1126.22,1991.02 1065.57,1998.47C1054.10,1999.87 1017.90,2002.14 1011.50,2001.84C1009.85,2001.77 1001.75,2001.33 993.50,2000.86ZM1104.58,1928.96C1125.35,1926.98 1148.84,1921.39 1165.78,1914.40C1222.53,1890.99 1276.35,1844.35 1326.64,1775.00C1351.50,1740.71 1369.31,1710.57 1395.46,1658.50C1418.12,1613.39 1434.35,1577.15 1457.04,1521.00L1467.35,1495.50L1462.06,1480.00C1442.38,1422.35 1418.96,1361.21 1401.53,1322.00C1341.92,1187.91 1270.89,1105.67 1186.05,1072.52C1138.64,1053.99 1084.02,1049.88 1033.77,1061.06C986.60,1071.54 940.03,1098.73 899.85,1139.23C859.95,1179.44 825.13,1237.90 803.49,1301.00C790.57,1338.68 785.24,1359.74 778.57,1399.50C776.32,1412.87 775.57,1418.60 772.81,1443.50C771.27,1457.37 771.32,1516.13 772.89,1532.50C777.24,1577.90 783.62,1611.53 795.49,1651.50C800.59,1668.71 808.89,1691.85 814.48,1704.50C815.21,1706.15 816.64,1709.53 817.65,1712.00C821.19,1720.62 839.82,1756.74 846.07,1767.08C868.37,1804.00 894.63,1836.15 922.00,1860.06C969.11,1901.20 1019.55,1924.26 1072.50,1928.86C1086.93,1930.11 1092.32,1930.13 1104.58,1928.96Z"/></symbol></svg>
@@ -148,6 +33,7 @@ footer a{color:var(--dim);border-bottom:1px solid var(--line)}
     <h1 data-t="title"></h1>
     <p class="sub" data-t="sub"></p>
     <div class="meta"><span><span data-t="game"></span> <b id="gno">#</b></span><span id="mycountry"></span></div>
+    <nav class="modes"><a href="/majlis/" class="on" data-t="modeQ"></a><a href="/majlis/mizan/" data-t="modeM"></a></nav>
   </section>
 
   <section class="card pick hidden" id="pick">
@@ -228,7 +114,7 @@ const T = {
   oops:"تعذّر تحميل اللعبة. حاول مرة أخرى.",retry:"أعد المحاولة",foot:"كل إجابة موثّقة من مصدر موثوق",back:"العودة إلى ألفا ديوان",
   v:["بداية، والجولة القادمة أفضل.","تستطيع أكثر، نلقاك غدًا.","نتيجة لا بأس بها.","أداء جميل.","اقتربت من العلامة الكاملة!","علامة كاملة! صدر المجلس لك."],
   shareHead:n=>`خماسية المجلس #${n}`,shareStreak:n=>n===1?"🔥 اليوم الأول في سلسلتي":`🔥 ${n} ${n<=10?"أيام":"يومًا"} متتالية`,
-  imgTitle:"ألفا ديوان · خماسية المجلس",changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
+  imgTitle:"ألفا ديوان · خماسية المجلس",modeQ:"خماسية اليوم",modeM:"الميزان",changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
  en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"Daily 5",sub:"Five new Gulf questions every day, the same for everyone.",game:"Round",
   pickT:"Which country do you play for?",pickS:"Your score counts for your country in the Majlis League.",howT:"How to play",
   how:["Five questions on money, business, history and football.","20 seconds each. Your first pick is final.","Play daily to build your streak, and share your score with friends."],
@@ -240,7 +126,7 @@ const T = {
   oops:"We couldn't load the game. Please try again.",retry:"Try again",foot:"Every answer checked against a reliable source",back:"Back to Alpha Diwan",
   v:["A start. Tomorrow's round is yours.","Room to grow. See you tomorrow.","Not bad at all.","Well played.","So close to perfect!","Perfect score! Head of the majlis."],
   shareHead:n=>`Majlis Daily 5 #${n}`,shareStreak:n=>n===1?"🔥 Day 1 of my streak":`🔥 ${n}-day streak`,
-  imgTitle:"ALPHA DIWAN · MAJLIS DAILY 5",changeC:"Change country",lang:"عربي",stale:"A new round has started. Refreshing…",capped:"Your network has reached today's player limit."}
+  imgTitle:"ALPHA DIWAN · MAJLIS DAILY 5",modeQ:"Daily 5",modeM:"The Scale",changeC:"Change country",lang:"عربي",stale:"A new round has started. Refreshing…",capped:"Your network has reached today's player limit."}
 };
 
 const KEY = "ad_majlis_v1";
