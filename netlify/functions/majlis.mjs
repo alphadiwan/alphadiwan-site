@@ -45,9 +45,9 @@ async function league(store, d) {
 }
 
 export default async (req, context) => {
-  const live = (context.deploy?.context || process.env.CONTEXT) === "production";
-  const store = getStore({ name: live ? "majlis" : "majlis-preview", consistency: "strong" });
   const url = new URL(req.url);
+  const live = ["alphadiwan.com", "www.alphadiwan.com"].includes(url.hostname);
+  const store = getStore({ name: live ? "majlis" : "majlis-preview", consistency: "strong" });
   const d = dayNo();
 
   if (req.method === "GET" && url.searchParams.has("league")) return json({ n: d + 1, ...(await league(store, d)) });
