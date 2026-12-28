@@ -280,6 +280,11 @@ footer nav a:hover{color:var(--gold-soft)}
       <h2 data-t="repH">Your full report, as a PDF</h2>
       <p data-t="repP">Year-by-year tables for your numbers, the break-even points, and the assumptions behind them, ready to share with your bank or family.</p>
       <a class="btn" id="repBtn" href="https://alphadiwan.beehiiv.com" target="_blank" rel="noopener" data-t="repGo">Tell me when it's ready</a>
+      <div id="xlsBox" hidden style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+        <span class="tag" data-t="xlsTag">Preview only: the paid download</span>
+        <p data-t="xlsP" style="margin-top:0">Paid buyers will also get an Excel workbook with their numbers filled in and live formulas, so they can change any input.</p>
+        <button type="button" class="btn btn-ghost" id="xlsBtn" data-t="xlsBtn">Download the Excel version</button>
+      </div>
     </div>
     <div class="panel card">
       <span class="tag" data-t="watchTag">Watch the episodes</span>
@@ -406,6 +411,33 @@ const T = {
   atPrice:['At the price','على السعر'], lower5:['5% lower','أقل ٥٪'], lower10:['10% lower','أقل ١٠٪'], short:['Short by {x}','ناقصك {x}'], ok:['Covered','مغطّى'],
   stickyRvb:['{w} ahead by {d}','{w} متقدّم بـ{d}'], stickyAff:['Up to about {p}','لين حوالي {p}'], wBuy:['Buying','الشراء'], wRent:['Renting','الإيجار'], wEven:['About even','تقريباً متعادلين'],
   cur_ae:['AED','درهم'], cur_sa:['SAR','ريال'],
+  // excel export
+  xlsBtn:['Download the Excel version','حمّل نسخة الإكسل'], xlsTag:['Preview only: the paid download','للمعاينة فقط: التحميل المدفوع'],
+  xlsP:['Paid buyers will also get an Excel workbook with their numbers filled in and live formulas, so they can change any input.','اللي يشتري بياخذ بعد ملف إكسل فيه أرقامه، والمعادلات شغّالة، فيقدر يغيّر أي رقم.'],
+  xShInputs:['Inputs','المدخلات'], xShSummary:['Summary','الملخص'], xShModel:['Monthly model','النموذج الشهري'], xShYearly:['Year by year','سنة بسنة'], xShSources:['Sources','المصادر'],
+  xTitle:['Rent or buy and affordability','الإيجار ولا الشراء، وكم أقدر أشتري'],
+  xInNote:['Change the yellow cells; every other sheet updates.','غيّر الخانات الصفرا، وباقي الصفحات تتحدّث.'],
+  xLabel:['Input','المدخل'], xValue:['Value','القيمة'], xUnit:['Unit','الوحدة'], xNote:['Note and source','ملاحظة ومصدر'],
+  xYearsNote:['1 to 30 years in this workbook','من ١ لين ٣٠ سنة في هالملف'],
+  xBuyerNote:['Sets the bank limits used below. To change it, change the down payment and the loan limit.','يحدد حدود البنك تحت. لو تبي تغيّره، غيّر الدفعة الأولى ونسبة التمويل.'],
+  xMinDown:['Bank minimum for this buyer:','الحد الأدنى للبنك لهالمشتري:'],
+  xExempt:['Amount exempt from the transfer tax','المبلغ المعفي من الضريبة'], xExemptNote:['SAR 1,000,000 for a Saudi citizen’s first home, otherwise 0','مليون ريال لأول مسكن للمواطن السعودي، وغير جذي صفر'],
+  xVat:['VAT on agent and bank fees','ضريبة القيمة المضافة على العمولة'], xVatNote:['5% in the UAE, 15% in Saudi Arabia','٥٪ في الإمارات، و١٥٪ في السعودية'],
+  xLtv:['Bank can lend up to (of the price or valuation)','البنك يموّل لين (من السعر أو التقييم)'], xLtvNote:['Set from the buyer type at your target price','محسوب من نوع المشتري على السعر اللي تبيه'],
+  xYellow:['Yellow cells are inputs. Everything else is a formula.','الخانات الصفرا مدخلات. الباقي كله معادلات.'],
+  xModelNote:['Month by month. The renter invests the buyer’s day-one cash and the monthly difference in costs.','شهر بشهر. المستأجر يستثمر كاش المشتري في اليوم الأول والفرق الشهري في التكاليف.'],
+  xMonth:['Month','الشهر'], xYear:['Year','السنة'], xOpen:['Loan at start','التمويل في البداية'], xInt:['Interest','الفايدة'], xPay:['Payment','القسط'], xClose:['Loan at end','التمويل في النهاية'],
+  xOwn:['Cost of owning','تكلفة التملك'], xRentM:['Rent','الإيجار'], xPort:['Renter’s investments','استثمارات المستأجر'], xValue2:['Home value','قيمة البيت'], xBuyNet:['Buyer’s wealth','ثروة المشتري'],
+  xSumNote:['Illustrative only, not advice. Change the inputs on the next sheet.','للتوضيح فقط، مو نصيحة. غيّر المدخلات في الصفحة الثانية.'],
+  xLoan:['Loan amount','مبلغ التمويل'], xFees:['Fees on day one','الرسوم في اليوم الأول'],
+ xIntH:['Interest or profit paid over your stay','الفايدة أو الربح خلال فترة قعدتك'],
+  xDiff:['Buying minus renting','الشراء ناقص الإيجار'], xDiffNote:['Positive means buying comes out ahead','موجب يعني الشراء متقدّم'], xVerdict:['Who comes out ahead','منو متقدّم'],
+  xBe:['Price growth a year where buying breaks even','نمو الأسعار السنوي اللي يتعادل فيه الشراء'], xBeNote:['Above this, buying wins','أكثر من جذي، يفوز الشراء'],
+  xMaxPay:['Most you can pay a month on a mortgage','أقصى قسط شهري تقدر عليه'], xPa:['Price your cash allows','السعر اللي يسمح فيه الكاش'], xPb:['Price your income allows','السعر اللي يسمح فيه الدخل'],
+  xMaxPrice:['Homes up to about','بيوت لين حوالي'], xMaxPriceNote:['The lower of what your cash and your income allow','الأقل بين اللي يسمح فيه الكاش والدخل'],
+  xGapNote:['Last column: positive means your cash covers it, negative means you are short by that much.','العمود الأخير: الموجب يعني الكاش يغطّي، والسالب يعني ناقصك هالمبلغ.'],
+  xYearlyNote:['Wealth at the end of each year, if you sold then','الثروة في نهاية كل سنة، لو بعت وقتها'],
+
   incomeLimit:['income','الدخل'],
 };
 
@@ -732,6 +764,36 @@ const updSticky = () => sticky.classList.toggle('on', !vis[tool === 'rvb' ? 'rRv
 const io = new IntersectionObserver(es => { es.forEach(x => vis[x.target.id] = x.isIntersecting); updSticky(); }, {threshold:0.05});
 ['rRvb','rAff'].forEach(id => io.observe(document.getElementById(id)));
 addEventListener('scroll', updSticky, {passive:true});
+// ===== Excel export (part of the paid report) =====
+// Shown only on preview sites until a payment step exists. Once REPORT_URL is set up,
+// deliver the workbook after purchase instead of showing this button.
+const LIVE_HOSTS = ['alphadiwan.com', 'www.alphadiwan.com'];
+const xlsAllowed = !LIVE_HOSTS.includes(location.hostname);
+function helpKeys(){
+  const h = {}, pick = (groups) => groups.forEach(g => g.f.forEach(([k, , help]) => { if (help && typeof help === 'object' && help[market]) h[k] = help[market]; }));
+  pick(RVB); pick(AFF); return h;
+}
+function loadXlsx(){
+  return window.ADExcel ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = '/calculator/xlsx.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+}
+function workbookBytes(){
+  const s = state[market];
+  return window.ADExcel.build({
+    lang, market, cur:cur(), s, L:tx, help:helpKeys(),
+    ltv: LTV[market][s.buyer](s.target), exempt: market === 'sa' && s.buyer === 'sa1' ? 1e6 : 0, vat: VAT[market],
+    buyerLabel: tx('b' + market.toUpperCase() + s.buyer),
+    sources: SRC_ORDER[market].map(id => [SRC[id][lang], SRC[id].u]),
+    date: new Date().toISOString().slice(0, 10),
+  });
+}
+document.getElementById('xlsBtn').addEventListener('click', async () => {
+  await loadXlsx();
+  const blob = new Blob([workbookBytes()], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `alpha-diwan-calculator-${market === 'ae' ? 'dubai' : 'saudi'}.xlsx`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+document.getElementById('xlsBox').hidden = !xlsAllowed;
 render();
 </script>
 </body>
