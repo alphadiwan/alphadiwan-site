@@ -31,7 +31,7 @@
     <div class="kicker" data-t="kicker"></div>
     <h1 data-t="title"></h1>
     <p class="sub" data-t="sub"></p>
-    <nav class="modes"><a href="/majlis/" data-t="modeQ"></a><a href="/majlis/mizan/" data-t="modeM"></a><a href="/majlis/room/" class="on" data-t="modeR"></a></nav>
+    <nav class="modes"><a href="/majlis/" data-t="modeH"></a><a href="/majlis/daily/" data-t="modeQ"></a><a href="/majlis/mizan/" data-t="modeM"></a><a href="/majlis/room/" class="on" data-t="modeR"></a></nav>
   </section>
   <section class="card" id="intro">
     <p style="margin:0 0 6px;font-weight:500" data-t="howT"></p>
@@ -50,14 +50,14 @@
 const API="/api/room";
 const C={BH:{f:"🇧🇭",ar:"البحرين",en:"Bahrain"},SA:{f:"🇸🇦",ar:"السعودية",en:"Saudi Arabia"},AE:{f:"🇦🇪",ar:"الإمارات",en:"UAE"},KW:{f:"🇰🇼",ar:"الكويت",en:"Kuwait"},QA:{f:"🇶🇦",ar:"قطر",en:"Qatar"},OM:{f:"🇴🇲",ar:"عُمان",en:"Oman"}};
 const T={
- ar:{brand:"ألفا ديوان",kicker:"لعبة المجالس والسهرات",title:"غرفة المجلس",sub:"شاشة واحدة للجميع، وكل لاعب يشارك من جواله.",modeQ:"خماسية اليوم",modeM:"الميزان",modeR:"غرفة المجلس",
+ ar:{brand:"ألفا ديوان",kicker:"لعبة المجالس والسهرات",title:"غرفة المجلس",sub:"شاشة واحدة للجميع، وكل لاعب يشارك من جواله.",modeH:"الألعاب",modeQ:"خماسية اليوم",modeM:"الميزان",modeR:"غرفة المجلس",
   howT:"كيف تلعب",how:["افتح هذه الصفحة على التلفاز أو اللابتوب، وأنشئ غرفة.","ينضم من 3 إلى 10 لاعبين من جوالاتهم برمز الغرفة.","سبع جولات في نحو 15 دقيقة: «الرواية» و«الميزان» ثم «رقم المجلس» في الختام."],
   create:"أنشئ غرفة",scores:"النقاط",joinAt:"ادخلوا من جوالاتكم:",codeIs:"برمز الغرفة",waiting:"بانتظار انضمام اللاعبين…",start:"ابدأ اللعبة",need2:"يلزم لاعبان على الأقل",
   round:(n,of)=>`الجولة ${n} من ${of}`,tale:"الرواية",scale:"الميزان",num:"رقم المجلس",
   writeHow:"اكتبوا على جوالاتكم جوابًا مقنعًا لكنه خاطئ، لتوقعوا بالآخرين.",voteHow:"صوّتوا على جوالاتكم للإجابة الحقيقية.",pickHow:"اختاروا الأكبر على جوالاتكم. الأسرع يكسب أكثر.",guessHow:"خمّنوا الرقم على جوالاتكم. الأقرب يفوز بمكافأة.",
   answered:"أجاب",hide:"إخفاء",next:"التالي",truth:"الحقيقة",fooled:"خُدع بها:",wrote:"كتبها:",nobody:"لم يختَرها أحد",answer:"الرقم الصحيح",
   final:"الترتيب النهائي",winner:"صدر المجلس",again:"غرفة جديدة",oops:"تعذّر الاتصال بالغرفة. حاول مرة أخرى.",retry:"أعد المحاولة",foot:"كل حقيقة ورقم موثّق من مصدر موثوق",back:"العودة إلى ألفا ديوان",lang:"English",asof:"بيانات"},
- en:{brand:"alpha diwan",kicker:"The game for majlis nights",title:"The Majlis Room",sub:"One shared screen, and everyone plays from their phone.",modeQ:"Daily 5",modeM:"The Scale",modeR:"Majlis Room",
+ en:{brand:"alpha diwan",kicker:"The game for majlis nights",title:"The Majlis Room",sub:"One shared screen, and everyone plays from their phone.",modeH:"Games",modeQ:"Daily 5",modeM:"The Scale",modeR:"Majlis Room",
   howT:"How to play",how:["Open this page on a TV or laptop and create a room.","3 to 10 players join from their phones with the room code.","Seven rounds in about 15 minutes: The Tale, The Scale, and The Final Number to finish."],
   create:"Create a room",scores:"Scores",joinAt:"Join on your phone at",codeIs:"with room code",waiting:"Waiting for players to join…",start:"Start the game",need2:"At least 2 players needed",
   round:(n,of)=>`Round ${n} of ${of}`,tale:"The Tale",scale:"The Scale",num:"The Final Number",

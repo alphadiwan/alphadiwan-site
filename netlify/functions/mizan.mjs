@@ -39,9 +39,10 @@ function runFor(d) {
   cache.set(d, out);
   return out;
 }
+// The first card shows its figure; the player swipes the second card up (its figure is bigger) or down (smaller).
 const side = it => ({ country: it.country, name: it.name, hint: it.hint });
-const pub = p => ({ metric: { id: p.m.id, ask: p.m.ask, unit: p.m.unit, label: p.m.label, asof: p.m.asof, dir: p.m.dir }, sides: [side(p.a), side(p.b)] });
-const winner = p => (p.m.dir === "low" ? (p.a.value < p.b.value) : (p.a.value > p.b.value)) ? 0 : 1;
+const pub = p => ({ metric: { id: p.m.id, unit: p.m.unit, label: p.m.label, asof: p.m.asof, years: p.m.dir === "low" }, sides: [side(p.a), side(p.b)], known: p.a.value });
+const winner = p => (p.b.value > p.a.value ? 1 : 0); // 1 = up, 0 = down
 const reveal = p => ({ vals: [p.a.value, p.b.value], win: winner(p) });
 
 async function league(store, d) {
