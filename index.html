@@ -364,6 +364,13 @@ html[lang=ar] .hero h1 .line{padding-bottom:.12em}
 html[lang=ar] .gahwa{font-style:normal}
 .brand span,.def-word,.ep .big,.thumb strong,.cov{font-family:'Cormorant Infant','Cormorant Garamond',Georgia,serif}
 .def{border-left:0;padding-left:0;border-inline-start:1px solid var(--gold);padding-inline-start:30px}
+.ep-calc{display:inline-flex;margin-top:12px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);border-bottom:1px solid rgba(217,117,109,.35);padding-bottom:2px}
+.ep-calc:hover{color:var(--ivory)}
+html[lang=ar] .ep-calc{font-size:.9rem;text-transform:none}
+.deb-calc{margin-inline-start:22px}
+@media(max-width:700px){.deb-calc{margin-inline-start:0}}
+.deb-ep .ic.calc{background:var(--emerald)}
+.deb-ep .ic.calc svg{fill:none;stroke:#EFE2C6;stroke-width:1.6;stroke-linecap:round}
 html[dir=rtl] .card .go::after{content:"←"}
 html[dir=rtl] .card:hover .go::after{transform:translateX(-6px)}
 html[dir=rtl] .rail-ctrl{direction:ltr}
@@ -587,7 +594,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
   <div class="wrap nav-inner">
     <a href="#top" class="brand" aria-label="Alpha Diwan home"><svg class="mark" viewBox="0 0 1503.0 1915.0"><use href="#ad-mark"/></svg><i></i><span class="wm-en">alpha diwan</span><span class="wm-ar" lang="ar">ألفا ديوان</span></a>
     <nav class="links" aria-label="Primary">
-      <a href="#debate" data-i18n="nav2">Current debate</a><a href="#channels" data-i18n="nav1">Content</a><a href="#episodes" data-i18n="nav3">Upcoming</a><a href="#about" data-i18n="nav4">About</a><a href="#contact" data-i18n="nav5">Contact</a>
+      <a href="#debate" data-i18n="nav2">Current debate</a><a href="#channels" data-i18n="nav1">Content</a><a href="#episodes" data-i18n="nav3">Upcoming</a><a href="/calculator/" class="calc-link" data-i18n="nav6">Calculator</a><a href="#about" data-i18n="nav4">About</a><a href="#contact" data-i18n="nav5">Contact</a>
     </nav>
     <div class="nav-right">
       <button class="lang" id="langBtn" type="button" aria-label="Switch language">عربي</button>
@@ -633,6 +640,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       </div>
       <p class="deb-note reveal d4" id="debNote"><svg class="finjan" viewBox="0 2 40 28" aria-hidden="true"><path d="M6 6h28l-3.2 15.5A7 7 0 0 1 24 27h-8a7 7 0 0 1-6.8-5.5z"/></svg><span data-i18n="dNote">Everyone gets a vote. Pick a side and see where the room leans.</span></p>
       <a class="deb-ep reveal d4 ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><span class="ic play"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span data-i18n="dEp">Watch the episode behind this debate</span> <small>↗</small></a>
+      <a class="deb-ep deb-calc reveal d4 calc-link" href="/calculator/"><span class="ic calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><span data-i18n="dCalc">Run your own numbers: rent or buy →</span></a>
     </div>
   </section>
 
@@ -696,8 +704,8 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
       <div class="rail-ctrl reveal d2"><a href="https://www.youtube.com/@alphadiwan?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-sm mag" data-i18n="subNow">Subscribe now</a><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg1">D</span><span class="tag" data-i18n="tMkt">Markets</span><h3><span data-i18n="e1">Dubai property: 2008 vs today</span></h3></div><div class="meta"><span data-i18n="ep1">Ep. 01</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a></article>
-      <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/RF_qMLzelGQ" data-href-en="https://youtu.be/RF_qMLzelGQ" data-href-ar="https://youtu.be/qzUpf2lSS6A" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg7">R</span><span class="tag" data-i18n="tPf">Personal finance</span><h3><span data-i18n="e7">Dubai property: rent or buy?</span></h3></div><div class="meta"><span data-i18n="ep2">Ep. 02</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a></article>
+      <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg1">D</span><span class="tag" data-i18n="tMkt">Markets</span><h3><span data-i18n="e1">Dubai property: 2008 vs today</span></h3></div><div class="meta"><span data-i18n="ep1">Ep. 01</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a><a class="ep-calc calc-link" href="/calculator/" data-i18n="epCalc">Run your numbers →</a></article>
+      <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/RF_qMLzelGQ" data-href-en="https://youtu.be/RF_qMLzelGQ" data-href-ar="https://youtu.be/qzUpf2lSS6A" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg7">R</span><span class="tag" data-i18n="tPf">Personal finance</span><h3><span data-i18n="e7">Dubai property: rent or buy?</span></h3></div><div class="meta"><span data-i18n="ep2">Ep. 02</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a><a class="ep-calc calc-link" href="/calculator/" data-i18n="epCalc2">Rent or buy calculator →</a></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg2">%</span><span class="tag" data-i18n="tFund">Fundamentals</span><h3><span data-i18n="e2">IRR: what it tells you, and what it hides</span></h3></div><div class="meta"><span data-i18n="ep3">Ep. 03</span></div></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg3">PE</span><span class="tag" data-i18n="tExp">Explainer</span><h3><span data-i18n="e3">Private equity, explained</span></h3></div><div class="meta"><span data-i18n="ep4">Ep. 04</span></div></article>
       <article class="ep"><div class="art"><span class="big" data-i18n="bg4">S</span><span class="tag" data-i18n="tIf">Islamic finance</span><h3><span data-i18n="e4">Sukuk vs bonds</span></h3></div><div class="meta"><span data-i18n="ep5">Ep. 05</span></div></article>
@@ -767,7 +775,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
   <div class="wrap">
     <div class="foot">
       <a href="#top" class="brand"><svg class="mark" viewBox="0 0 1503.0 1915.0"><use href="#ad-mark"/></svg><i></i><span class="wm-en">alpha diwan</span><span class="wm-ar" lang="ar">ألفا ديوان</span></a>
-      <nav><a href="https://www.youtube.com/@alphadiwan" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/alpha.diwan" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/alphadiwan" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@alphadiwan" target="_blank" rel="noopener">TikTok</a><span>hala@alphadiwan.com</span></nav>
+      <nav><a href="https://www.youtube.com/@alphadiwan" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/alpha.diwan" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/alphadiwan" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@alphadiwan" target="_blank" rel="noopener">TikTok</a><a href="/calculator/" class="calc-link" data-i18n="nav6f">Calculator</a><span>hala@alphadiwan.com</span></nav>
       <span>© <span id="yr">2026</span> <span data-i18n="copy">Alpha Diwan</span></span>
     </div>
     <p class="legal" data-i18n="legal">Alpha Diwan publishes educational content only. Nothing on this site or in our videos, podcast, newsletter or templates constitutes investment, legal or tax advice.</p>
@@ -784,7 +792,7 @@ const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 // ===== i18n =====
 const AR = {
-  nav1:'المحتوى', nav2:'النقاش الحالي', nav3:'القادم', nav4:'عنّا', navCta:'اشترك', nav5:'تواصل', sn5:'٥', cK:'تواصل معنا', ctH:'تواصل <em class="gold-text">معنا.</em>', ctP:'ملاحظات، اقتراحات، طلب مقابلة أو اجتماع. أرسل لنا رسالة ونرد عليك.', ctOr:'أو راسلنا مباشرة على', fName:'الاسم', fEmail:'الإيميل', fTopic:'عن وش رسالتك؟', o1:'ملاحظات أو اقتراحات', o2:'مقابلة أو إعلام', o3:'ترتيب اجتماع', o4:'تعاون أو شراكة', o5:'شي ثاني', fMsg:'الرسالة', fSend:'أرسل الرسالة',  heroLine:'ألفا ديوان يجمع المعاني الثلاثة في منصة رقمية واحدة نتعلّم فيها ونسولف عن البزنس والأسواق والصفقات والاستثمار.', teaserK:'النقاش الحالي', teaserGo:'صوّت ↓',  bg1:'د', bg2:'٪', bg3:'م', bg4:'ص', bg5:'ا', bg6:'د', bg7:'إ', sn1:'١', sn2:'٢', sn3:'٣', sn4:'٤',
+  nav1:'المحتوى', nav2:'النقاش الحالي', nav3:'القادم', nav4:'عنّا', navCta:'اشترك', nav5:'تواصل', nav6:'الحاسبة', nav6f:'الحاسبة', dCalc:'احسبها على نفسك: إيجار ولا شراء ←', epCalc:'احسبها على نفسك ←', epCalc2:'حاسبة الإيجار ولا الشراء ←', sn5:'٥', cK:'تواصل معنا', ctH:'تواصل <em class="gold-text">معنا.</em>', ctP:'ملاحظات، اقتراحات، طلب مقابلة أو اجتماع. أرسل لنا رسالة ونرد عليك.', ctOr:'أو راسلنا مباشرة على', fName:'الاسم', fEmail:'الإيميل', fTopic:'عن وش رسالتك؟', o1:'ملاحظات أو اقتراحات', o2:'مقابلة أو إعلام', o3:'ترتيب اجتماع', o4:'تعاون أو شراكة', o5:'شي ثاني', fMsg:'الرسالة', fSend:'أرسل الرسالة',  heroLine:'ألفا ديوان يجمع المعاني الثلاثة في منصة رقمية واحدة نتعلّم فيها ونسولف عن البزنس والأسواق والصفقات والاستثمار.', teaserK:'النقاش الحالي', teaserGo:'صوّت ↓',  bg1:'د', bg2:'٪', bg3:'م', bg4:'ص', bg5:'ا', bg6:'د', bg7:'إ', sn1:'١', sn2:'٢', sn3:'٣', sn4:'٤',
   heroK:'الاستثمار · الصفقات · الاستراتيجية', h1a:'مرحبا!', h1b:'خلّ نتكلم عن البزنس.',
   heroSub:'منصة حديثة للنقاش في الاستثمار والصفقات والأعمال.',
   ctaWatch:'شاهد الشروحات', ctaNews:'اشترك في النشرة', ctaWatch2:'شاهد الشروحات', ctaNews2:'اشترك في النشرة',
@@ -836,6 +844,7 @@ function setLang(l){
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = D[el.dataset.i18n]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll('.ep-link').forEach(a => { a.href = l === 'ar' ? a.dataset.hrefAr : a.dataset.hrefEn; });
+  document.querySelectorAll('.calc-link').forEach(a => { a.href = '/calculator/?lang=' + l; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = D[el.dataset.i18nPh]; if (v != null) el.placeholder = v; });
   document.getElementById('langBtn').textContent = l === 'ar' ? 'EN' : 'عربي';
   document.title = l === 'ar' ? 'ألفا ديوان — خلّ نتكلم عن البزنس' : 'Alpha Diwan — Let\'s talk business';
@@ -1168,7 +1177,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // initial language
 let saved = null; try { saved = localStorage.getItem('ad-lang'); } catch(e){}
 if (location.hash === '#ar') saved = 'ar';
-if (saved === 'ar') setLang('ar'); else { buildMarquee(); splitLit(); onScroll(); }
+if (saved === 'ar') setLang('ar'); else { buildMarquee(); splitLit(); onScroll(); document.querySelectorAll('.calc-link').forEach(a => { a.href = '/calculator/?lang=en'; }); }
 </script>
 
 <script>
