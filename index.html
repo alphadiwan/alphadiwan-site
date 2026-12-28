@@ -230,7 +230,7 @@ html[lang=ar] .senses li::before{content:counter(s, arabic-indic);font-style:nor
 /* EPISODE RAIL */
 .rail-sec{background:var(--deep);overflow:hidden}
 .rail-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
-.rail-ctrl{display:flex;gap:10px}
+.rail-ctrl{display:flex;align-items:center;gap:10px}
 .rail-ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(180,68,59,.45);background:transparent;color:var(--gold-soft);font-size:1.2rem;cursor:pointer;transition:background .3s}
 .rail-ctrl button:hover{background:rgba(180,68,59,.15)}
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(32px,calc((100vw - 1240px)/2 + 32px)) 30px;scrollbar-width:none;cursor:grab}
@@ -693,7 +693,7 @@ html[dir=rtl] .ct-form select{background-position:left 16px center}
     <div class="wrap"><div class="sec-bar reveal"><b class="sb-n" data-i18n="sn3">III</b><span class="sb-l" data-i18n="eK">Upcoming</span><i class="sb-r"></i></div></div>
     <div class="wrap rail-head">
       <div><h2 class="h2 reveal d1" data-i18n="eH">What we're <em class="gold-text">discussing.</em></h2></div>
-      <div class="rail-ctrl reveal d2"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
+      <div class="rail-ctrl reveal d2"><a href="https://www.youtube.com/@alphadiwan?sub_confirmation=1" target="_blank" rel="noopener" class="btn btn-sm mag" data-i18n="subNow">Subscribe now</a><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
     </div>
     <div class="rail" id="rail">
       <article class="ep"><a class="ep-card ep-link" href="https://youtu.be/zcXs44Ck5VM" data-href-en="https://youtu.be/zcXs44Ck5VM" data-href-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><div class="art"><span class="big" data-i18n="bg1">D</span><span class="tag" data-i18n="tMkt">Markets</span><h3><span data-i18n="e1">Dubai property: 2008 vs today</span></h3></div><div class="meta"><span data-i18n="ep1">Ep. 01</span><span class="now" data-i18n="watchNow">Watch now ↗</span></div></a></article>
@@ -802,7 +802,7 @@ const AR = {
   eK:'القادم', eH:'المواضيع <em class="gold-text">اللي نناقشها.</em>',
   tMkt:'الأسواق', tFund:'أساسيات', tExp:'شرح', tExp2:'شرح', tIf:'تمويل إسلامي', tPod:'الديوانية · بودكاست', tPf:'تمويل شخصي',
   e1:'عقارات دبي: بين ٢٠٠٨ واليوم', e2:'معدل العائد الداخلي: وش يبيّن ووش يخفي', e3:'الملكية الخاصة ببساطة', e4:'الصكوك مقابل السندات', e5:'وش هو الائتمان الخاص؟', e6:'داخل المكتب العائلي', e7:'عقارات دبي: تستأجر أو تشتري؟',
-  ep1:'الحلقة ٠١', ep2:'الحلقة ٠٢', ep3:'الحلقة ٠٣', ep4:'الحلقة ٠٤', ep5:'الحلقة ٠٥', ep6:'الحلقة ٠٦', epPod:'بودكاست', soon:'قريباً',
+  ep1:'الحلقة ٠١', ep2:'الحلقة ٠٢', ep3:'الحلقة ٠٣', ep4:'الحلقة ٠٤', ep5:'الحلقة ٠٥', ep6:'الحلقة ٠٦', epPod:'بودكاست', soon:'قريباً', subNow:'اشترك الحين',
   aK:'أهل الديوان', aH:'لكل ديوانٍ <em class="gold-text">أهله.</em>',
   aP:'أهل ديواننا قضوا سنين في أسواق المنطقة. نخلّي الكلام واضح وصريح ومفتوح لكل الآراء، ودايماً نرجع للأساسيات إذا احتجت.',
   cH:'حيّاكم، <em class="gold-text">شرفتونا.</em>',
