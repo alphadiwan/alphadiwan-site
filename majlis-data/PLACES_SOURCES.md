@@ -1,0 +1,61 @@
+# Majlis map places: coordinate sources
+
+Checked 28 Dec 2026.
+
+- Qal'at al-Bahrain (Bahrain Fort) (BH): 26.23, 50.52. Source: https://en.wikipedia.org/wiki/Bahrain_Fort. Wikipedia infobox: 26°14′01″N 50°31′14″E / 26.23361°N 50.52056°E
+- Manama (BH): 26.22, 50.59. Source: https://en.wikipedia.org/wiki/Manama. Wikipedia infobox: 26°13′24″N 50°35′15″E / 26.22333°N 50.58750°E
+- Tree of Life (BH): 25.99, 50.58. Source: https://en.wikipedia.org/wiki/Tree_of_Life_(Bahrain). Wikipedia infobox: 25°59′38.66″N 50°34′59.65″E / 25.9940722°N 50.5832361°E
+- Jebel Dukhan (BH): 26.04, 50.54. Source: https://en.wikipedia.org/wiki/Jabal_ad_Dukhan. Wikipedia: 26°2′20″N 50°32′35″E (26.03889, 50.54306); elevation 134 m
+- Bahrain International Circuit (BH): 26.03, 50.51. Source: https://en.wikipedia.org/wiki/Bahrain_International_Circuit. Wikipedia infobox: 26°1′57″N 50°30′38″E / 26.03250°N 50.51056°E
+- Dilmun Burial Mounds (BH): 26.15, 50.51. Source: https://en.wikipedia.org/wiki/Dilmun_Burial_Mounds. Wikipedia: 26°8′59″N 50°30′46″E / 26.14972°N 50.51278°E (UNESCO site)
+- Pearling Path (BH): 26.24, 50.61. Source: https://en.wikipedia.org/wiki/Pearling,_Testimony_of_an_Island_Economy. Wikipedia: 26°14′28.608″N 50°36′48.636″E / 26.24128°N 50.61351°E (Muharraq)
+- King Fahd Causeway (BH): 26.18, 50.34. Source: https://en.wikipedia.org/wiki/King_Fahd_Causeway. Wikipedia: 26°10′57″N 50°20′09″E / 26.18250°N 50.33583°E (mid-causeway; shared Bahrain-Saudi link)
+- Al Areen Wildlife Park (BH): 26.02, 50.5. Source: https://en.wikipedia.org/wiki/Al_Areen_Wildlife_Park. Wikipedia: 26°00′56″N 50°29′44″E / 26.01556°N 50.49556°E
+- Riyadh (SA): 24.63, 46.72. Source: https://en.wikipedia.org/wiki/Riyadh. Wikipedia infobox: 24°38′N 46°43′E / 24.633°N 46.717°E
+- Historic Jeddah (Al-Balad) (SA): 21.48, 39.18. Source: https://en.wikipedia.org/wiki/Al-Balad,_Jeddah. Wikipedia infobox: 21°29′N 39°11′E / 21.483°N 39.183°E (UNESCO)
+- Hegra (Mada'in Salih) (SA): 26.79, 37.95. Source: https://en.wikipedia.org/wiki/Hegra_(Mada%27in_Salih). Wikipedia infobox: 26°47′30″N 37°57′10″E / 26.79167°N 37.95278°E (UNESCO, near AlUla)
+- Diriyah (SA): 24.73, 46.58. Source: https://en.wikipedia.org/wiki/Diriyah. Wikipedia infobox for Diriyah: 24°44′00″N 46°34′32″E / 24.73333°N 46.57556°E (At-Turaif has no separate coordinate on the page)
+- Al-Ahsa Oasis (SA): 25.43, 49.62. Source: https://en.wikipedia.org/wiki/Al-Ahsa_Oasis. Wikipedia infobox: 25°25′46″N 49°37′19″E / 25.42944°N 49.62194°E (UNESCO)
+- Dammam No. 7 (Prosperity Well) (SA): 26.32, 50.13. Source: https://en.wikipedia.org/wiki/Dammam_No._7. Wikipedia: 26°19′15.95″N 50°7′39.94″E / 26.3210972°N 50.1277611°E
+- Jabal Sawda (SA): 18.27, 42.37. Source: https://peakvisor.com/peak/jabal-sawda.html. PeakVisor: 18.266594°N, 42.368228°E, ~2,992 m. Wikipedia article has no coordinates (gives 3,015 m official / 2,999 m surveyed)
+- Farasan Islands (SA): 16.8, 41.85. Source: https://en.wikipedia.org/wiki/Farasan_Islands. Wikipedia: 16°48′00″N 41°51′00″E / 16.80000°N 41.85000°E
+- Jubbah (SA): 28.02, 40.94. Source: https://en.wikipedia.org/wiki/Jubbah,_Saudi_Arabia. Wikipedia: 28°01′N 40°56′E / 28.02°N 40.94°E (part of UNESCO Rock Art in the Hail Region, infobox 28.01056, 40.91306)
+- Tabuk (SA): 28.4, 36.58. Source: https://en.wikipedia.org/wiki/Tabuk,_Saudi_Arabia. Wikipedia: 28°23′50″N 36°34′44″E / 28.39722°N 36.57889°E
+- Qaryat al-Faw (SA): 19.76, 45.16. Source: https://en.wikipedia.org/wiki/Qaryat_al-Faw. Wikipedia: 19°45′53.7″N 45°09′48.2″E / 19.764917°N 45.163389°E (UNESCO 2024)
+- Abu Dhabi (AE): 24.47, 54.37. Source: https://en.wikipedia.org/wiki/Abu_Dhabi. Wikipedia infobox: 24°28′N 54°22′E / 24.467°N 54.367°E
+- Palm Jumeirah (AE): 25.12, 55.13. Source: https://en.wikipedia.org/wiki/Palm_Jumeirah. Wikipedia: 25°07′05″N 55°08′00″E / 25.11806°N 55.13333°E (Dubai)
+- Jebel Hafeet (AE): 24.06, 55.78. Source: https://en.wikipedia.org/wiki/Jebel_Hafeet. Wikipedia: 24°03′31″N 55°46′39″E / 24.05861°N 55.77750°E (summit, near Al Ain)
+- Jebel Jais (AE): 25.95, 56.18. Source: https://en.wikipedia.org/wiki/Jebel_Jais. Wikipedia: 25°57′11″N 56°11′03″E / 25.95306°N 56.18417°E, 1,934 m (Ras Al Khaimah)
+- Liwa Oasis (AE): 23.13, 53.77. Source: https://en.wikipedia.org/wiki/Liwa_Oasis. Wikipedia: Liwa Oasis center 23°08′N 53°46′E / 23.133°N 53.767°E (Moreeb dune 22.983, 53.783)
+- Sir Bani Yas Island (AE): 24.33, 52.6. Source: https://en.wikipedia.org/wiki/Sir_Bani_Yas. Wikipedia infobox: 24°20′N 52°36′E / 24.333°N 52.600°E
+- Fujairah (AE): 25.12, 56.33. Source: https://en.wikipedia.org/wiki/Fujairah. Wikipedia: 25°07′20″N 56°20′04″E / 25.12222°N 56.33444°E (Fujairah Fort page has no coordinates)
+- Hatta (AE): 24.8, 56.12. Source: https://en.wikipedia.org/wiki/Hatta,_Dubai. Wikipedia: 24°47′48″N 56°07′03″E / 24.79667°N 56.11750°E (Dubai exclave)
+- Yas Marina Circuit (AE): 24.47, 54.6. Source: https://en.wikipedia.org/wiki/Yas_Marina_Circuit. Wikipedia infobox: 24°28′2″N 54°36′11″E / 24.46722°N 54.60306°E
+- Hili Archaeological Park (AE): 24.29, 55.79. Source: https://en.wikipedia.org/wiki/Hili_Archaeological_Park. Wikipedia: 24°17′34.38″N 55°47′23.69″E / 24.2928833°N 55.7899139°E (part of UNESCO Cultural Sites of Al Ain)
+- Wadi Wurayah (AE): 25.4, 56.25. Source: https://en.wikipedia.org/wiki/Wadi_Wurayah. Wikipedia: 25°24′N 56°15′E / 25.400°N 56.250°E (national park, Fujairah)
+- Kuwait City (KW): 29.37, 47.98. Source: https://en.wikipedia.org/wiki/Kuwait_City. Wikipedia: 29°22′11″N 47°58′42″E / 29.36972°N 47.97833°E
+- Failaka Island (KW): 29.44, 48.33. Source: https://en.wikipedia.org/wiki/Failaka_Island. Wikipedia: 29°26′20″N 48°20′00″E / 29.43889°N 48.33333°E
+- Burgan Field (KW): 29.11, 47.97. Source: https://en.wikipedia.org/wiki/Burgan_field. Wikipedia: 29°06′39″N 47°58′00″E / 29.11083°N 47.96667°E
+- Red Palace (Red Fort) (KW): 29.35, 47.68. Source: https://en.wikipedia.org/wiki/Kuwait_Red_Fort. Wikipedia: 29°20′53″N 47°40′48″E / 29.3480°N 47.6800°E (Jahra)
+- Kubbar Island (KW): 29.07, 48.49. Source: https://en.wikipedia.org/wiki/Kubbar_Island. Wikipedia: 29°04′18″N 48°29′33″E / 29.0718°N 48.4925°E (lighthouse infobox 29.07167, 48.49333)
+- Doha (QA): 25.29, 51.53. Source: https://en.wikipedia.org/wiki/Doha. Wikipedia: 25°17′12″N 51°32′0″E / 25.28667°N 51.53333°E
+- Al Zubarah (QA): 25.98, 51.03. Source: https://en.wikipedia.org/wiki/Al_Zubarah. Wikipedia: 25°58′43″N 51°01′35″E / 25.97861°N 51.02639°E
+- Lusail Stadium (QA): 25.42, 51.49. Source: https://en.wikipedia.org/wiki/Lusail_Stadium. Wikipedia infobox: 25°25′15.1″N 51°29′25.4″E / 25.420861°N 51.490389°E
+- Khor Al Adaid (Inland Sea) (QA): 24.63, 51.3. Source: https://en.wikipedia.org/wiki/Khor_Al_Adaid. Wikipedia: 24°37′48″N 51°17′46″E / 24.630°N 51.296°E
+- Dukhan (QA): 25.42, 50.79. Source: https://en.wikipedia.org/wiki/Dukhan. Wikipedia: 25°25′10″N 50°47′32″E / 25.41944°N 50.79222°E; oil discovered 1937, first well completed 1940
+- Al Khor (QA): 25.8, 51.4. Source: https://en.wikipedia.org/wiki/Al_Khor. Wikipedia: 25°48′N 51°24′E / 25.8°N 51.4°E
+- Ras Laffan (QA): 25.86, 51.54. Source: https://en.wikipedia.org/wiki/Ras_Laffan_Industrial_City. Wikipedia infobox: 25°51′27″N 51°32′20″E / 25.85750°N 51.53889°E
+- Al Wakrah (QA): 25.18, 51.61. Source: https://en.wikipedia.org/wiki/Al_Wakrah. Wikipedia: 25°10′48″N 51°36′36″E / 25.18000°N 51.61000°E
+- Zekreet (QA): 25.52, 50.83. Source: https://en.wikipedia.org/wiki/Zekreet. Wikipedia: 25°31′22″N 50°49′41″E / 25.52278°N 50.82806°E; page mentions Richard Serra sculptures nearby and a film-set fort
+- Muscat (OM): 23.59, 58.41. Source: https://en.wikipedia.org/wiki/Muscat. Wikipedia infobox: 23°35′20″N 58°24′30″E / 23.58889°N 58.40833°E
+- Bahla Fort (OM): 22.96, 57.3. Source: https://en.wikipedia.org/wiki/Bahla_Fort. Wikipedia: 22°57′51″N 57°18′4″E / 22.96417°N 57.30111°E
+- Nizwa (OM): 22.93, 57.53. Source: https://en.wikipedia.org/wiki/Nizwa. Wikipedia: 22°56′N 57°32′E / 22.933°N 57.533°E (Nizwa Fort page has no coordinates; city point used)
+- Jebel Shams (OM): 23.24, 57.26. Source: https://en.wikipedia.org/wiki/Jebel_Shams. Wikipedia: 23°14′13″N 57°15′50″E / 23.23694°N 57.26389°E, ~3,009-3,018 m
+- Salalah (OM): 17.02, 54.09. Source: https://en.wikipedia.org/wiki/Salalah. Wikipedia: 17°01′11″N 54°05′23″E / 17.01972°N 54.08972°E
+- Khasab (OM): 26.18, 56.25. Source: https://en.wikipedia.org/wiki/Khasab. Wikipedia: 26°11′N 56°15′E / 26.183°N 56.250°E (Musandam)
+- Masirah Island (OM): 20.47, 58.82. Source: https://en.wikipedia.org/wiki/Masirah_Island. Wikipedia: 20°28′16″N 58°48′55″E / 20.47111°N 58.81528°E
+- Bat, Al-Khutm and Al-Ayn (OM): 23.27, 56.74. Source: https://en.wikipedia.org/wiki/Archaeological_Sites_of_Bat,_Al-Khutm_and_Al-Ayn. Wikipedia: 23°16′11.5″N 56°44′42″E / 23.269861°N 56.74500°E (UNESCO)
+- Duqm (OM): 19.66, 57.7. Source: https://en.wikipedia.org/wiki/Duqm. Wikipedia: 19°39′42″N 57°42′17″E / 19.66167°N 57.70472°E
+- Sur (OM): 22.57, 59.53. Source: https://en.wikipedia.org/wiki/Sur,_Oman. Wikipedia: 22°34′0″N 59°31′44″E / 22.56667°N 59.52889°E
+- Shisr (Ubar) (OM): 18.25, 53.64. Source: https://whc.unesco.org/en/list/1010/maps. UNESCO Land of Frankincense map: Archaeological site of Shisr N18 15 4.00 / E53 38 7.00
+- Ras al Hadd (OM): 22.53, 59.8. Source: https://en.wikipedia.org/wiki/Ras_al_Hadd. Wikipedia: 22°31′59.1″N 59°47′53.9″E / 22.533083°N 59.798306°E; easternmost point area, near Ras Al Jinz turtle reserve
