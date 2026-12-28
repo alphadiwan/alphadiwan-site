@@ -32,7 +32,7 @@
     <h1 data-t="title"></h1>
     <p class="sub" data-t="sub"></p>
     <div class="meta"><span><span data-t="game"></span> <b id="gno">#</b></span><span id="mycountry"></span></div>
-    <nav class="modes"><a href="/majlis/" data-t="modeQ"></a><a href="/majlis/mizan/" class="on" data-t="modeM"></a></nav>
+    <nav class="modes"><a href="/majlis/" data-t="modeQ"></a><a href="/majlis/mizan/" class="on" data-t="modeM"></a><a href="/majlis/room/" data-t="modeR"></a></nav>
   </section>
 
   <section class="card pick hidden" id="pick"><h2 data-t="pickT"></h2><p data-t="pickS"></p><div class="flags" id="flags"></div></section>
@@ -82,7 +82,7 @@
 const API="/api/mizan", SHARE_URL="alphadiwan.com/majlis/mizan", SECS=12;
 const C={BH:{f:"🇧🇭",ar:"البحرين",en:"Bahrain"},SA:{f:"🇸🇦",ar:"السعودية",en:"Saudi Arabia"},AE:{f:"🇦🇪",ar:"الإمارات",en:"UAE"},KW:{f:"🇰🇼",ar:"الكويت",en:"Kuwait"},QA:{f:"🇶🇦",ar:"قطر",en:"Qatar"},OM:{f:"🇴🇲",ar:"عُمان",en:"Oman"}};
 const T={
- ar:{brand:"ألفا ديوان",kicker:"لعبة المجلس اليومية",title:"الميزان",sub:"رقمان خليجيان في كل جولة، فأيهما أكبر؟",game:"الجولة",modeQ:"خماسية اليوم",modeM:"الميزان",
+ ar:{brand:"ألفا ديوان",kicker:"لعبة المجلس اليومية",title:"الميزان",sub:"رقمان خليجيان في كل جولة، فأيهما أكبر؟",game:"الجولة",modeQ:"خماسية اليوم",modeM:"الميزان",modeR:"غرفة المجلس",
   pickT:"أي بلد تمثّل؟",pickS:"تُحتسب نتيجتك لبلدك في دوري الميزان.",howT:"كيف تلعب",
   how:["في كل جولة رقمان خليجيان: أرباح شركات، وأبراج، ومطارات، وصناديق سيادية، وغيرها.","اختر الأكبر خلال 12 ثانية. خطأ واحد ينهي جولتك.","أجب عن 20 مقارنة متتالية لتبلغ العلامة الكاملة، والمقارنات نفسها للجميع اليوم."],
   start:"ابدأ جولة اليوم",or:"أم",streakNow:"المتتالية",next:"المقارنة التالية",finish:"اعرض نتيجتك",right:"إجابة صحيحة!",wrong:"ليست هذه المرة.",timeout:"انتهى الوقت.",
@@ -94,7 +94,7 @@ const T={
   v:s=>s>=20?"علامة كاملة! ميزانك لا يخطئ.":s>=12?"ميزان دقيق، أداء لافت.":s>=6?"أداء جميل، وغدًا أفضل.":s>=2?"بداية، والجولة القادمة أطول.":"الميزان يحتاج معايرة. نلقاك غدًا.",
   shareHead:n=>`ميزان المجلس #${n}`,shareStreak:n=>n===1?"🔥 اليوم الأول في سلسلتي":`🔥 ${n} ${n<=10?"أيام":"يومًا"} متتالية`,
   changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
- en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"The Scale",sub:"Two Gulf figures each round. Which one is bigger?",game:"Round",modeQ:"Daily 5",modeM:"The Scale",
+ en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"The Scale",sub:"Two Gulf figures each round. Which one is bigger?",game:"Round",modeQ:"Daily 5",modeM:"The Scale",modeR:"Majlis Room",
   pickT:"Which country do you play for?",pickS:"Your score counts for your country in the Scale League.",howT:"How to play",
   how:["Each round weighs two Gulf figures: company profits, towers, airports, sovereign funds and more.","Pick the bigger one within 12 seconds. One wrong pick ends your round.","Get 20 in a row for a perfect score. Everyone gets the same match-ups today."],
   start:"Start today's round",or:"or",streakNow:"In a row",next:"Next match-up",finish:"See your score",right:"Correct!",wrong:"Not this time.",timeout:"Time's up.",

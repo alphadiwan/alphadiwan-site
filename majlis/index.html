@@ -33,7 +33,7 @@
     <h1 data-t="title"></h1>
     <p class="sub" data-t="sub"></p>
     <div class="meta"><span><span data-t="game"></span> <b id="gno">#</b></span><span id="mycountry"></span></div>
-    <nav class="modes"><a href="/majlis/" class="on" data-t="modeQ"></a><a href="/majlis/mizan/" data-t="modeM"></a></nav>
+    <nav class="modes"><a href="/majlis/" class="on" data-t="modeQ"></a><a href="/majlis/mizan/" data-t="modeM"></a><a href="/majlis/room/" data-t="modeR"></a></nav>
   </section>
 
   <section class="card pick hidden" id="pick">
@@ -114,7 +114,7 @@ const T = {
   oops:"تعذّر تحميل اللعبة. حاول مرة أخرى.",retry:"أعد المحاولة",foot:"كل إجابة موثّقة من مصدر موثوق",back:"العودة إلى ألفا ديوان",
   v:["بداية، والجولة القادمة أفضل.","تستطيع أكثر، نلقاك غدًا.","نتيجة لا بأس بها.","أداء جميل.","اقتربت من العلامة الكاملة!","علامة كاملة! صدر المجلس لك."],
   shareHead:n=>`خماسية المجلس #${n}`,shareStreak:n=>n===1?"🔥 اليوم الأول في سلسلتي":`🔥 ${n} ${n<=10?"أيام":"يومًا"} متتالية`,
-  imgTitle:"ألفا ديوان · خماسية المجلس",modeQ:"خماسية اليوم",modeM:"الميزان",changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
+  imgTitle:"ألفا ديوان · خماسية المجلس",modeQ:"خماسية اليوم",modeM:"الميزان",modeR:"غرفة المجلس",changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
  en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"Daily 5",sub:"Five new Gulf questions every day, the same for everyone.",game:"Round",
   pickT:"Which country do you play for?",pickS:"Your score counts for your country in the Majlis League.",howT:"How to play",
   how:["Five questions on money, business, history and football.","20 seconds each. Your first pick is final.","Play daily to build your streak, and share your score with friends."],
@@ -126,7 +126,7 @@ const T = {
   oops:"We couldn't load the game. Please try again.",retry:"Try again",foot:"Every answer checked against a reliable source",back:"Back to Alpha Diwan",
   v:["A start. Tomorrow's round is yours.","Room to grow. See you tomorrow.","Not bad at all.","Well played.","So close to perfect!","Perfect score! Head of the majlis."],
   shareHead:n=>`Majlis Daily 5 #${n}`,shareStreak:n=>n===1?"🔥 Day 1 of my streak":`🔥 ${n}-day streak`,
-  imgTitle:"ALPHA DIWAN · MAJLIS DAILY 5",modeQ:"Daily 5",modeM:"The Scale",changeC:"Change country",lang:"عربي",stale:"A new round has started. Refreshing…",capped:"Your network has reached today's player limit."}
+  imgTitle:"ALPHA DIWAN · MAJLIS DAILY 5",modeQ:"Daily 5",modeM:"The Scale",modeR:"Majlis Room",changeC:"Change country",lang:"عربي",stale:"A new round has started. Refreshing…",capped:"Your network has reached today's player limit."}
 };
 
 const KEY = "ad_majlis_v1";
