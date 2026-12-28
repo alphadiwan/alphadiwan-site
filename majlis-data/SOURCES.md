@@ -1,6 +1,6 @@
 # Majlis Daily 5: question sources
 
-309 questions, 61 days of play. Checked 28 Dec 2026 against the pages below.
+308 questions, 61 days of play. Checked 28 Dec 2026 against the pages below.
 Each line: id, category, country, the answer, the source and what it says.
 
 - **B1-01** (business, BH) Batelco is the telecom operator of which country? **Bahrain**. Source: https://en.wikipedia.org/wiki/Batelco. Note: Batelco established 1981 as a Bahraini public joint stock company; HQ Hamala, Bahrain.
@@ -149,7 +149,7 @@ Each line: id, category, country, the answer, the source and what it says.
 - **F2-25** (football, KW) Qadsia's 'Kuwaiti El Clásico' rivalry is against which club? **Al-Arabi**. Source: https://en.wikipedia.org/wiki/Qadsia_SC and https://rsssf.org/tablesa/as3.html. Note: Qadsia's 'Kuwaiti El Clasico' rivalry is with Al-Arabi; AFC Cup winners 2014
 - **F2-26** (football, KW) Bader Al-Mutawa has spent most of his career with which Kuwaiti club? **Qadsia**. Source: https://en.wikipedia.org/wiki/Bader_Al-Mutawa. Note: At Qadsia since 2002 (loans to Qatar SC, Al Nassr); 196 caps on 14 Jun 2022 passed Soh Chin Ann
 - **F2-27** (football, KW) How many seats did Jaber Al-Ahmad International Stadium have at its official opening in December 2015? **60,000**. Source: https://kuwaittimes.com/amir-inaugurates-jaber-international-stadium-60000-seater-stadium-great-pride-achievement-for-kuwait and https://en.wikipedia.org/wiki/Kuwait_national_football_team. Note: Amir officially opened the 60,000-seat stadium on 18 Dec 2015; listed as national team home
-- **F2-28** (football, BH) Which Bahraini club is nicknamed 'The Red Wolf'? **Muharraq**. Source: https://en.wikipedia.org/wiki/Al-Muharraq_SC. Note: Founded 1928; nickname 'The red wolf'; one of the oldest and most successful Bahraini clubs
+- **F2-28** removed 28 Dec 2026: nickname only confirmed on Wikipedia.
 - **F2-29** (football, BH) In which year did Muharraq win its first AFC Cup? **2008**. Source: https://rsssf.org/tablesa/as3.html and https://en.wikipedia.org/wiki/Al-Muharraq_SC. Note: AFC Cup: Muharraq runner-up 2006, winner 2008 (vs Safa) and 2021 (3-0 Nasaf)
 - **F2-30** (football, BH) What was Bahrain's best AFC Asian Cup finish, achieved in 2004? **Fourth place**. Source: https://en.wikipedia.org/wiki/AFC_Asian_Cup_records_and_statistics and https://en.wikipedia.org/wiki/Bahrain_national_football_team. Note: Bahrain best finish: fourth place (2004)
 - **F2-31** (football, BH) Which Bahraini player was joint top scorer of the 2004 Asian Cup? **A'ala Hubail**. Source: https://en.wikipedia.org/wiki/AFC_Asian_Cup_records_and_statistics. Note: 2004 top scorers: A'ala Hubail (Bahrain) and Ali Karimi (Iran), 5 each

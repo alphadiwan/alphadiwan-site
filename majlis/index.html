@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>المجلس: خمسة اليوم | Alpha Diwan</title>
-<meta name="description" content="خمسة أسئلة خليجية كل يوم عن المال والأعمال والتاريخ والكورة. العب، احمِ سلسلتك، وارفع اسم بلدك في دوري المجلس. Five GCC questions a day, the same for everyone.">
+<title>خماسية المجلس | ألفا ديوان</title>
+<meta name="description" content="خمسة أسئلة خليجية جديدة كل يوم في المال والأعمال والتاريخ وكرة القدم. حافظ على سلسلتك، وارفع اسم بلدك في دوري المجلس. Five new Gulf questions every day.">
 <link rel="canonical" href="https://alphadiwan.com/majlis/">
-<meta property="og:title" content="المجلس: خمسة اليوم | The Majlis Daily 5">
-<meta property="og:description" content="خمسة أسئلة خليجية كل يوم. البحرين ضد السعودية ضد الإمارات ضد الكويت ضد قطر ضد عُمان.">
+<meta property="og:title" content="خماسية المجلس | Majlis Daily 5">
+<meta property="og:description" content="خمسة أسئلة خليجية كل يوم، ودوري يجمع البحرين والسعودية والإمارات والكويت وقطر وعُمان.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alphadiwan.com/majlis/">
 <meta property="og:image" content="https://alphadiwan.com/og-image.png">
@@ -215,30 +215,32 @@ const C = {
   BH:{f:"🇧🇭",ar:"البحرين",en:"Bahrain"}, SA:{f:"🇸🇦",ar:"السعودية",en:"Saudi Arabia"}, AE:{f:"🇦🇪",ar:"الإمارات",en:"UAE"},
   KW:{f:"🇰🇼",ar:"الكويت",en:"Kuwait"}, QA:{f:"🇶🇦",ar:"قطر",en:"Qatar"}, OM:{f:"🇴🇲",ar:"عُمان",en:"Oman"}
 };
-const CAT = {money:{ar:"المال",en:"Money"}, business:{ar:"الأعمال",en:"Business"}, history:{ar:"التاريخ",en:"History"}, football:{ar:"الكورة",en:"Football"}};
+const CAT = {money:{ar:"المال",en:"Money"}, business:{ar:"الأعمال",en:"Business"}, history:{ar:"التاريخ",en:"History"}, football:{ar:"كرة القدم",en:"Football"}};
 const T = {
- ar:{brand:"ألفا ديوان",kicker:"لعبة المجلس اليومية",title:"خمسة اليوم",sub:"خمسة أسئلة خليجية، نفسها للجميع، كل يوم.",game:"اللعبة",
-  pickT:"أي بلد بتمثّل؟",pickS:"نتيجتك تنحسب لبلدك في دوري المجلس.",howT:"طريقة اللعب",
-  how:["خمسة أسئلة: المال، الأعمال، التاريخ، والكورة.","لكل سؤال 20 ثانية، والجواب ما يتغيّر بعد ما تختار.","العب كل يوم عشان تحمي سلسلتك، وشارك نتيجتك مع ربعك."],
-  start:"ابدأ",next:"السؤال التالي",finish:"شوف نتيجتك",right:"صح!",wrong:"الجواب الصحيح:",timeout:"خلص الوقت. الجواب الصحيح:",
-  yourScore:"نتيجتك اليوم",streak:"السلسلة",best:"أفضل سلسلة",played:"لعبت",shareWa:"شارك في واتساب",shareX:"شارك في X",shareImg:"صورة النتيجة",copy:"انسخ",copied:"تم النسخ",
-  nextIn:"الأسئلة الجديدة بعد",league:"دوري المجلس",today:"اليوم",week:"الأسبوع",lgNote:"الترتيب حسب معدّل الإجابات الصحيحة لكل لاعب.",
-  players:n=>n===1?"لاعب واحد":n===2?"لاعبان":n<=10?n+" لاعبين":n+" لاعب",noPlayers:"ما فيه لاعبين بعد",loading:"جاري التحميل…",
-  roomT:"قريباً: غرفة المجلس",roomS:"افتح غرفة، ربعك يدخلون بكود، وتتنافسون مباشرة من جوالاتكم.",
-  oops:"صار خلل في التحميل. جرّب مرة ثانية.",retry:"أعد المحاولة",foot:"كل جواب مراجَع من مصدر موثوق",back:"ألفا ديوان",
-  v:["بداية، وبكرة أحسن.","تقدر أحسن، بكرة فرصة.","مو بطال!","حلو، مستوى زين.","قريب من الكمال!","كامل! شيخ المجلس."],
-  shareStreak:n=>`🔥 سلسلة ${n} ${n===1?"يوم":"أيام"}`,changeC:"غيّر",lang:"English",stale:"بدأ يوم جديد، جاري التحديث…",capped:"وصلت شبكتك للحد اليومي."},
- en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"Daily 5",sub:"Five Gulf questions, the same for everyone, every day.",game:"Game",
-  pickT:"Which country are you playing for?",pickS:"Your score counts for your country in the Majlis League.",howT:"How it works",
-  how:["Five questions: money, business, history and football.","20 seconds each, and your first pick is final.","Play every day to keep your streak, and share your score with friends."],
-  start:"Start",next:"Next question",finish:"See your score",right:"Correct!",wrong:"The answer:",timeout:"Time's up. The answer:",
-  yourScore:"Your score today",streak:"Streak",best:"Best streak",played:"Played",shareWa:"Share on WhatsApp",shareX:"Share on X",shareImg:"Score image",copy:"Copy",copied:"Copied",
-  nextIn:"New questions in",league:"Majlis League",today:"Today",week:"This week",lgNote:"Ranked by average correct answers per player.",
-  players:n=>n===1?"1 player":n+" players",noPlayers:"No players yet",loading:"Loading…",
-  roomT:"Coming soon: the Majlis Room",roomS:"Open a room, friends join with a code, and you play live on your phones.",
-  oops:"Something went wrong loading the game. Please try again.",retry:"Try again",foot:"Every answer checked against a reliable source",back:"Alpha Diwan",
-  v:["A start. Tomorrow's another go.","Room to grow. Back tomorrow?","Not bad!","Good going.","So close to perfect!","Perfect! Head of the majlis."],
-  shareStreak:n=>`🔥 ${n}-day streak`,changeC:"Change",lang:"عربي",stale:"A new day started. Refreshing…",capped:"Your network has reached today's limit."}
+ ar:{brand:"ألفا ديوان",kicker:"لعبة المجلس اليومية",title:"خماسية اليوم",sub:"خمسة أسئلة خليجية جديدة كل يوم، يتنافس عليها الجميع.",game:"الجولة",
+  pickT:"أي بلد تمثّل؟",pickS:"تُحتسب نتيجتك لبلدك في دوري المجلس.",howT:"كيف تلعب",
+  how:["خمسة أسئلة في المال والأعمال والتاريخ وكرة القدم.","لكل سؤال 20 ثانية، واختيارك الأول هو إجابتك النهائية.","العب يوميًا لتحافظ على سلسلتك، وشارك نتيجتك مع أصدقائك."],
+  start:"ابدأ جولة اليوم",next:"السؤال التالي",finish:"اعرض نتيجتك",right:"إجابة صحيحة!",wrong:"الإجابة الصحيحة:",timeout:"انتهى الوقت. الإجابة الصحيحة:",
+  yourScore:"نتيجتك اليوم",streak:"أيام متتالية",best:"أطول سلسلة",played:"جولات لعبتها",shareWa:"شارك عبر واتساب",shareX:"شارك عبر X",shareImg:"احفظ صورة النتيجة",copy:"انسخ النتيجة للمشاركة",copied:"نُسخت نتيجتك، الصقها حيث تشاء",
+  nextIn:"الجولة القادمة بعد",league:"دوري المجلس",today:"اليوم",week:"هذا الأسبوع",lgNote:"الترتيب حسب متوسط الإجابات الصحيحة لكل لاعب.",
+  players:n=>n===1?"لاعب واحد":n===2?"لاعبان":n<=10?n+" لاعبين":n+" لاعبًا",noPlayers:"لم يلعب أحد بعد. كن أول من يرفع اسم بلده.",loading:"جارٍ التحميل…",
+  roomT:"قريبًا: غرفة المجلس",roomS:"افتح غرفة، وادعُ أصدقاءك برمز، وتنافسوا مباشرة من هواتفكم.",
+  oops:"تعذّر تحميل اللعبة. حاول مرة أخرى.",retry:"أعد المحاولة",foot:"كل إجابة موثّقة من مصدر موثوق",back:"العودة إلى ألفا ديوان",
+  v:["بداية، والجولة القادمة أفضل.","تستطيع أكثر، نلقاك غدًا.","نتيجة لا بأس بها.","أداء جميل.","اقتربت من العلامة الكاملة!","علامة كاملة! صدر المجلس لك."],
+  shareHead:n=>`خماسية المجلس #${n}`,shareStreak:n=>n===1?"🔥 اليوم الأول في سلسلتي":`🔥 ${n} ${n<=10?"أيام":"يومًا"} متتالية`,
+  imgTitle:"ألفا ديوان · خماسية المجلس",changeC:"غيّر البلد",lang:"English",stale:"بدأت جولة جديدة، جارٍ التحديث…",capped:"بلغت شبكتك الحد اليومي للاعبين."},
+ en:{brand:"alpha diwan",kicker:"The daily majlis game",title:"Daily 5",sub:"Five new Gulf questions every day, the same for everyone.",game:"Round",
+  pickT:"Which country do you play for?",pickS:"Your score counts for your country in the Majlis League.",howT:"How to play",
+  how:["Five questions on money, business, history and football.","20 seconds each. Your first pick is final.","Play daily to build your streak, and share your score with friends."],
+  start:"Start today's round",next:"Next question",finish:"See your score",right:"Correct!",wrong:"The right answer:",timeout:"Time's up. The right answer:",
+  yourScore:"Today's score",streak:"Day streak",best:"Best streak",played:"Rounds played",shareWa:"Share on WhatsApp",shareX:"Share on X",shareImg:"Save score image",copy:"Copy score to share",copied:"Score copied. Paste it anywhere.",
+  nextIn:"Next round in",league:"Majlis League",today:"Today",week:"This week",lgNote:"Ranked by average correct answers per player.",
+  players:n=>n===1?"1 player":n+" players",noPlayers:"No one has played yet. Put your country on the board.",loading:"Loading…",
+  roomT:"Coming soon: the Majlis Room",roomS:"Open a room, invite friends with a code and play live on your phones.",
+  oops:"We couldn't load the game. Please try again.",retry:"Try again",foot:"Every answer checked against a reliable source",back:"Back to Alpha Diwan",
+  v:["A start. Tomorrow's round is yours.","Room to grow. See you tomorrow.","Not bad at all.","Well played.","So close to perfect!","Perfect score! Head of the majlis."],
+  shareHead:n=>`Majlis Daily 5 #${n}`,shareStreak:n=>n===1?"🔥 Day 1 of my streak":`🔥 ${n}-day streak`,
+  imgTitle:"ALPHA DIWAN · MAJLIS DAILY 5",changeC:"Change country",lang:"عربي",stale:"A new round has started. Refreshing…",capped:"Your network has reached today's player limit."}
 };
 
 const KEY = "ad_majlis_v1";
@@ -252,7 +254,7 @@ let G=null, qi=0, timer=null, tLeft=SECS, lgPeriod="today", lgData=null, locked=
 
 function applyLang(){
   document.documentElement.lang=S.lang; document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";
-  document.title = S.lang==="ar" ? "المجلس: خمسة اليوم | ألفا ديوان" : "The Majlis Daily 5 | Alpha Diwan";
+  document.title = S.lang==="ar" ? "خماسية المجلس | ألفا ديوان" : "Majlis Daily 5 | Alpha Diwan";
   document.querySelectorAll("[data-t]").forEach(el=>{const v=t(el.dataset.t); if(typeof v==="string") el.textContent=v;});
   $("lang").textContent=t("lang");
   $("how").innerHTML=t("how").map(x=>`<li>${x}</li>`).join("");
@@ -342,7 +344,7 @@ function streaks(){
 }
 function shareText(){
   const h=S.hist[G.day], st=streaks(), grid=h.r.map(x=>x?"🟩":"🟥").join("");
-  const head = S.lang==="ar" ? `المجلس #${G.n} ${C[h.c].f}` : `Majlis #${G.n} ${C[h.c].f}`;
+  const head = `${T[S.lang].shareHead(G.n)} ${C[h.c].f}`;
   return `${head}\n${grid} ${h.s}/5\n${T[S.lang].shareStreak(st.cur)}\n${SHARE_URL}`;
 }
 function drawResult(){
@@ -366,7 +368,7 @@ async function scoreImage(){
   x.fillStyle="#0C0909"; x.fillRect(0,0,W,W); x.fillStyle=g; x.fillRect(0,0,W,W);
   x.strokeStyle="rgba(180,68,59,.5)"; x.lineWidth=3; x.strokeRect(40,40,W-80,W-80);
   const ar=S.lang==="ar", F=ar?"'IBM Plex Sans Arabic'":"'Cormorant Infant'"; x.textAlign="center"; x.direction=ar?"rtl":"ltr";
-  x.fillStyle="#D9756D"; x.font=`500 40px ${ar?F:"Inter"}`; x.fillText(ar?"المجلس · خمسة اليوم":"THE MAJLIS · DAILY 5",W/2,170);
+  x.fillStyle="#D9756D"; x.font=`500 40px ${ar?F:"Inter"}`; x.fillText(T[S.lang].imgTitle,W/2,170);
   x.fillStyle="#EFE2C7"; x.font=`300 96px ${F}`; x.fillText(`#${G.n}  ${C[h.c][S.lang]}`,W/2,300);
   x.font="120px sans-serif"; x.fillText(C[h.c].f,W/2,450);
   const s=120,gap=26,x0=W/2-(5*s+4*gap)/2;
