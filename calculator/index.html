@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الإيجار أو الشراء لدبي والسعودية | ألفا ديوان</title>
+<meta name="description" content="Free rent vs buy and mortgage affordability calculator for Dubai and Saudi Arabia, in Arabic and English. Every default is sourced, and you can change all of them.">
+<link rel="canonical" href="https://alphadiwan.com/calculator/">
+<meta property="og:title" content="Rent or buy? Run your numbers | Alpha Diwan">
+<meta property="og:description" content="Rent vs buy and mortgage affordability for Dubai and Saudi Arabia. Arabic and English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alphadiwan.com/calculator/">
+<meta property="og:image" content="https://alphadiwan.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alphadiwan">
+<meta name="theme-color" content="#171111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --emerald:#1C1515; --deep:#171111; --abyss:#0C0909; --mid:#362929;
+  --gold:#B4443B; --gold-soft:#D9756D; --gold-mute:#7A3D38;
+  --ivory:#EFE2C7; --ivory-dim:rgba(239,226,199,.62); --ivory-faint:rgba(239,226,199,.4);
+  --line:rgba(180,68,59,.2); --good:#8FC7A0;
+  --serif:'Cormorant Infant','Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --arabic:'IBM Plex Sans Arabic','Inter',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{background:var(--abyss)}
+body{margin:0;background:var(--abyss);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html[lang=ar]{--serif:'IBM Plex Sans Arabic',sans-serif;--sans:'IBM Plex Sans Arabic','Inter',sans-serif}
+html[lang=ar] *{letter-spacing:0 !important}
+html[lang=ar] em{font-style:normal}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.wrap{padding:0 16px}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.num,.cur,input.n{font-variant-numeric:tabular-nums}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(12,9,9,.82);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:22px;height:28px;fill:var(--gold);color:var(--gold)}
+.brand i{width:1px;height:24px;background:rgba(180,68,59,.5)}
+.brand span{font-family:'Cormorant Infant',Georgia,serif;font-weight:300;font-size:1.4rem;line-height:1}
+.brand .wm-ar{display:none;font-family:var(--arabic);font-size:1.15rem}
+html[lang=ar] .brand .wm-en{display:none} html[lang=ar] .brand .wm-ar{display:inline}
+.nav-links{display:flex;gap:26px;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory-dim)}
+html[lang=ar] .nav-links{font-size:.92rem;text-transform:none}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--gold-soft)}
+@media(max-width:760px){.nav-links .hide-sm{display:none}}
+.lang{height:36px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid rgba(180,68,59,.45);background:rgba(12,9,9,.35);color:var(--gold-soft);font:500 .9rem var(--arabic);cursor:pointer}
+html[lang=ar] .lang{font-family:'Inter',sans-serif;font-size:.74rem}
+.lang:hover{background:rgba(180,68,59,.14)}
+
+/* hero */
+.hero{padding:56px 0 26px;background:radial-gradient(ellipse 60% 80% at 80% 0%,rgba(54,41,41,.9),transparent 70%),linear-gradient(180deg,var(--deep),var(--abyss))}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+html[lang=ar] .kicker{font-size:.9rem;text-transform:none}
+.hero h1{margin-top:14px;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;letter-spacing:-.02em}
+html[lang=ar] .hero h1{line-height:1.3;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold-soft)}
+.hero p{margin:16px 0 0;max-width:58ch;color:var(--ivory-dim);font-size:1.04rem}
+
+/* switches */
+.switches{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:28px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;border:1px solid rgba(180,68,59,.35);background:rgba(12,9,9,.5)}
+.seg button{border:0;background:transparent;color:var(--ivory-dim);font:500 .86rem var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+html[lang=ar] .seg button{font-size:.95rem}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--deep);font-weight:600}
+.seg button:not([aria-pressed=true]):hover{color:var(--ivory)}
+@media(max-width:520px){.seg{width:100%}.seg button{flex:1;padding:10px 8px}}
+
+/* layout */
+.tool{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:1fr}}
+.panel{border-radius:22px;border:1px solid rgba(180,68,59,.18);background:linear-gradient(160deg,rgba(54,41,41,.42),rgba(23,17,17,.55));padding:22px}
+@media(max-width:640px){.panel{padding:18px 16px;border-radius:18px}}
+.results{position:sticky;top:84px}
+@media(max-width:940px){.results{position:static}}
+fieldset{border:0;margin:0;padding:0}
+fieldset+fieldset,.grp+.grp{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+legend,.grp-h{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px;padding:0}
+html[lang=ar] legend,html[lang=ar] .grp-h{font-size:.88rem;text-transform:none}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:.84rem;color:var(--ivory)}
+.f .box{display:flex;align-items:center;border-radius:12px;border:1px solid rgba(239,226,199,.14);background:rgba(12,9,9,.55);transition:border-color .2s}
+.f .box:focus-within{border-color:var(--gold-soft)}
+.f input,.f select{flex:1;min-width:0;width:100%;background:transparent;border:0;color:var(--ivory);font:500 1rem var(--sans);padding:11px 12px;outline:none;direction:ltr;text-align:left}
+html[lang=ar] .f input{text-align:right}
+.f select{direction:inherit;text-align:start;appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold-soft) 50%),linear-gradient(135deg,var(--gold-soft) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-inline-end:34px}
+html[dir=rtl] .f select{background-position:18px 52%,13px 52%}
+.f select option{background:#1C1515;color:var(--ivory)}
+.f .u{padding:0 12px;font-size:.78rem;color:var(--ivory-faint);white-space:nowrap}
+.f small{font-size:.74rem;color:var(--ivory-faint);line-height:1.4}
+.f small a{color:var(--gold-soft);border-bottom:1px solid rgba(217,117,109,.35)}
+.f.edited .box{border-color:rgba(217,117,109,.45)}
+.f .warn{color:#E8A87C}
+details.more{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;font-size:.86rem;color:var(--gold-soft);display:flex;align-items:center;gap:8px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(217,117,109,.5);font-size:.9rem}
+details.more[open] summary::before{content:"–"}
+details.more .inner{margin-top:16px}
+.reset{margin-top:18px;background:none;border:0;color:var(--ivory-faint);font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+
+/* results */
+.verdict{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.18;font-weight:400}
+html[lang=ar] .verdict{line-height:1.5;font-weight:500;font-size:clamp(1.25rem,2.3vw,1.65rem)}
+.verdict b{color:var(--gold-soft);font-weight:500}
+.sub-v{margin-top:8px;color:var(--ivory-dim);font-size:.95rem}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.side{border-radius:16px;padding:14px;background:rgba(12,9,9,.55);border:1px solid rgba(239,226,199,.1)}
+.side.win{border-color:var(--gold-soft);box-shadow:0 0 0 1px rgba(217,117,109,.25) inset}
+.side .k{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-faint)}
+html[lang=ar] .side .k{font-size:.85rem;text-transform:none}
+.side .v{margin-top:4px;font-size:1.35rem;font-weight:600}
+.side .v small{font-size:.72rem;font-weight:500;color:var(--ivory-faint);margin-inline-start:4px}
+.side .d{font-size:.76rem;color:var(--ivory-faint);margin-top:2px}
+.chart{margin-top:16px;width:100%;height:auto;display:block;overflow:visible}
+.chart text{font:500 10px var(--sans);fill:rgba(239,226,199,.45)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--ivory-dim);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.stats{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats li{padding:11px 12px;border-radius:12px;background:rgba(239,226,199,.035);border:1px solid rgba(239,226,199,.07)}
+.stats .k{display:block;font-size:.74rem;color:var(--ivory-faint);line-height:1.3}
+.stats .v{display:block;margin-top:3px;font-weight:600;font-size:1.02rem}
+.stats li.wide{grid-column:1/-1}
+.ptr{margin-top:6px;height:6px;border-radius:6px;background:linear-gradient(90deg,#5E8A6B 0%,#C9A45C 50%,var(--gold) 100%);position:relative}
+html[dir=rtl] .ptr{transform:scaleX(-1)}
+.ptr b{position:absolute;top:-4px;width:3px;height:14px;border-radius:2px;background:var(--ivory);transform:translateX(-50%)}
+.note{margin-top:14px;font-size:.78rem;color:var(--ivory-faint);line-height:1.5}
+.share{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:600 .74rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--deep);background:linear-gradient(120deg,var(--gold),var(--gold-soft));border:0;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s}
+html[lang=ar] .btn{font-size:.9rem;text-transform:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(180,68,59,.35)}
+.btn-ghost{color:var(--ivory);background:rgba(239,226,199,.04);box-shadow:inset 0 0 0 1px rgba(180,68,59,.5)}
+.copied{font-size:.8rem;color:var(--good)}
+
+/* stress table */
+table.st{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem}
+table.st th{font-weight:500;color:var(--ivory-faint);font-size:.74rem;text-align:start;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.st td{padding:9px 6px;border-bottom:1px solid rgba(239,226,199,.06)}
+table.st td.short{color:#E8A87C;font-weight:600}
+table.st td.ok{color:var(--good)}
+.h3{font-family:var(--serif);font-size:1.35rem;font-weight:400;margin-top:22px}
+html[lang=ar] .h3{font-size:1.15rem;font-weight:500}
+
+/* report teaser, episodes, sources */
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:30px}
+@media(max-width:820px){.extras{grid-template-columns:1fr}}
+.card h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.1}
+html[lang=ar] .card h2{line-height:1.45;font-weight:500;font-size:1.35rem}
+.card p{color:var(--ivory-dim);margin:10px 0 16px}
+.tag{display:inline-block;font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid rgba(180,68,59,.45);color:var(--gold-soft);margin-bottom:12px}
+html[lang=ar] .tag{font-size:.8rem;text-transform:none}
+.eps{display:flex;flex-direction:column;gap:8px}
+.eps a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(180,68,59,.25);background:rgba(12,9,9,.4)}
+.eps a:hover{border-color:var(--gold)}
+.eps a small{color:var(--gold-soft);white-space:nowrap}
+.sources{padding:10px 0 50px}
+.sources h2{font-size:clamp(1.5rem,3vw,2rem)}
+html[lang=ar] .sources h2{font-weight:500;font-size:1.3rem}
+.sources ol{margin:14px 0 0;padding-inline-start:20px;color:var(--ivory-dim);font-size:.86rem;display:grid;gap:6px}
+.sources ol a{color:var(--gold-soft);border-bottom:1px solid rgba(217,117,109,.3)}
+.sources p{color:var(--ivory-faint);font-size:.82rem;max-width:90ch}
+sup.s{font-size:.66rem;color:var(--gold-soft);margin-inline-start:2px}
+sup.s a{border:0}
+
+/* mobile sticky summary */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,9,9,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.9rem}
+.sticky a{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky b{color:var(--gold-soft)}
+@media(max-width:940px){.sticky.on{display:block}body{padding-bottom:64px}}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:rgba(239,226,199,.45);font-size:.8rem}
+footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a:hover{color:var(--gold-soft)}
+.legal{margin-top:16px;font-size:.74rem;color:rgba(239,226,199,.34);max-width:95ch}
+[hidden]{display:none !important}
+@media(prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ad-mark" viewBox="506.0 117.0 1503.0 1915.0"><path id="mark-path" fill-rule="evenodd" d="M993.50,2000.86C942.50,1997.98 890.28,1986.41 841.50,1967.17C823.48,1960.06 791.59,1944.06 772.50,1932.56C692.36,1884.25 628.93,1814.93 585.66,1728.37C556.46,1669.93 540.96,1611.30 537.99,1548.00C534.69,1477.79 551.25,1404.64 586.74,1332.68C599.61,1306.56 607.31,1293.01 621.51,1271.50C643.59,1238.03 662.67,1214.47 691.48,1185.12C738.55,1137.16 787.86,1101.15 847.23,1071.40C909.38,1040.25 968.99,1022.78 1038.50,1015.35C1061.26,1012.92 1114.83,1012.93 1135.00,1015.37C1164.39,1018.92 1174.64,1020.76 1200.00,1027.04C1258.85,1041.60 1319.62,1073.44 1369.50,1115.86C1384.33,1128.47 1415.96,1160.61 1428.69,1176.00C1461.13,1215.22 1491.10,1263.16 1509.94,1305.96C1513.68,1314.46 1517.17,1321.56 1517.71,1321.74C1520.92,1322.81 1532.02,1199.28 1534.98,1129.50C1538.43,1048.12 1538.72,931.05 1536.01,713.75C1533.88,542.89 1533.02,477.44 1531.99,407.43C1531.40,367.20 1530.82,331.97 1530.71,321.54L1530.50,302.57L1537.63,297.54C1541.55,294.77 1551.90,287.51 1560.63,281.41C1620.88,239.29 1652.70,216.95 1657.40,213.46C1659.66,211.79 1666.45,207.07 1672.50,202.97C1678.55,198.87 1687.55,192.60 1692.50,189.04C1697.45,185.47 1707.12,178.69 1714.00,173.97C1720.88,169.24 1732.19,161.47 1739.15,156.69C1746.11,151.91 1752.34,148.00 1752.98,148.00C1753.73,148.00 1753.96,149.01 1753.63,150.75C1753.34,152.26 1752.84,162.95 1752.53,174.50C1752.22,186.05 1751.53,204.73 1751.00,216.00C1750.48,227.27 1749.59,252.48 1749.03,272.00C1748.09,305.16 1747.56,324.29 1745.01,476.01C1744.47,512.73 1743.56,576.90 1743.00,618.65C1740.82,780.62 1739.57,843.79 1736.94,926.79C1734.07,1013.94 1729.36,1070.03 1726.01,1094.50C1725.41,1098.90 1724.51,1105.88 1724.00,1110.00C1723.49,1114.12 1722.58,1121.10 1721.97,1125.50C1721.37,1129.90 1720.46,1136.42 1719.97,1140.00C1716.94,1161.99 1706.97,1215.69 1698.99,1253.00C1694.72,1273.00 1683.85,1314.60 1676.13,1340.50C1674.50,1346.00 1671.96,1354.55 1670.50,1359.50C1660.11,1394.65 1635.07,1462.26 1620.38,1494.78C1619.07,1497.68 1618.00,1500.23 1618.00,1500.44C1618.00,1500.65 1615.94,1505.22 1613.42,1510.61C1610.90,1516.00 1608.81,1521.10 1608.77,1521.95C1608.73,1522.80 1610.79,1528.79 1613.35,1535.25C1615.91,1541.71 1620.07,1552.29 1622.59,1558.75C1625.12,1565.21 1627.99,1572.30 1628.98,1574.50C1629.97,1576.70 1631.70,1580.56 1632.83,1583.08C1633.97,1585.60 1635.84,1590.06 1637.00,1593.00C1639.40,1599.10 1642.70,1606.52 1650.88,1624.25C1652.60,1627.96 1655.40,1634.04 1657.10,1637.75C1661.17,1646.60 1683.97,1692.25 1687.77,1699.14C1689.39,1702.09 1692.20,1707.20 1694.00,1710.50C1703.60,1728.04 1715.27,1747.81 1723.53,1760.50C1726.39,1764.90 1730.42,1771.20 1732.49,1774.50C1741.08,1788.26 1758.27,1811.42 1772.92,1828.99C1781.93,1839.80 1811.70,1870.51 1820.50,1878.07C1838.38,1893.45 1845.90,1899.02 1864.17,1910.43C1885.27,1923.60 1902.15,1931.54 1927.00,1939.97C1937.79,1943.63 1960.95,1948.62 1971.75,1949.61C1975.74,1949.98 1978.99,1950.55 1978.99,1950.89C1978.96,1951.98 1964.74,1960.77 1956.20,1964.98C1938.66,1973.61 1920.96,1979.26 1899.00,1983.22C1882.31,1986.24 1847.69,1986.47 1830.00,1983.68C1800.19,1978.99 1775.90,1970.90 1748.50,1956.54C1682.27,1921.84 1624.71,1861.91 1572.20,1773.00C1555.43,1744.61 1524.40,1680.10 1513.39,1650.73C1511.80,1646.49 1509.98,1643.02 1509.35,1643.01C1508.71,1643.00 1506.95,1645.14 1505.44,1647.75C1501.46,1654.62 1480.25,1686.80 1467.06,1706.00C1392.49,1814.55 1312.34,1895.44 1233.50,1941.71C1181.10,1972.47 1126.22,1991.02 1065.57,1998.47C1054.10,1999.87 1017.90,2002.14 1011.50,2001.84C1009.85,2001.77 1001.75,2001.33 993.50,2000.86ZM1104.58,1928.96C1125.35,1926.98 1148.84,1921.39 1165.78,1914.40C1222.53,1890.99 1276.35,1844.35 1326.64,1775.00C1351.50,1740.71 1369.31,1710.57 1395.46,1658.50C1418.12,1613.39 1434.35,1577.15 1457.04,1521.00L1467.35,1495.50L1462.06,1480.00C1442.38,1422.35 1418.96,1361.21 1401.53,1322.00C1341.92,1187.91 1270.89,1105.67 1186.05,1072.52C1138.64,1053.99 1084.02,1049.88 1033.77,1061.06C986.60,1071.54 940.03,1098.73 899.85,1139.23C859.95,1179.44 825.13,1237.90 803.49,1301.00C790.57,1338.68 785.24,1359.74 778.57,1399.50C776.32,1412.87 775.57,1418.60 772.81,1443.50C771.27,1457.37 771.32,1516.13 772.89,1532.50C777.24,1577.90 783.62,1611.53 795.49,1651.50C800.59,1668.71 808.89,1691.85 814.48,1704.50C815.21,1706.15 816.64,1709.53 817.65,1712.00C821.19,1720.62 839.82,1756.74 846.07,1767.08C868.37,1804.00 894.63,1836.15 922.00,1860.06C969.11,1901.20 1019.55,1924.26 1072.50,1928.86C1086.93,1930.11 1092.32,1930.13 1104.58,1928.96Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="brand" aria-label="Alpha Diwan"><svg class="mark" viewBox="0 0 1503.0 1915.0" aria-hidden="true"><use href="#ad-mark"/></svg><i></i><span class="wm-en">alpha diwan</span><span class="wm-ar" lang="ar">ألفا ديوان</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/" class="hide-sm" data-t="navHome">Home</a>
+      <a href="/#episodes" class="hide-sm" data-t="navEps">Episodes</a>
+      <a href="/calculator/" aria-current="page" data-t="navCalc">Calculator</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker" data-t="kicker">Alpha Diwan toolkit</span>
+      <h1 data-t="h1">Rent or buy? <em>Run your numbers.</em></h1>
+      <p data-t="heroP">Two free calculators for Dubai and Saudi Arabia. Every default comes from a public source listed below, and you can change all of them.</p>
+      <div class="switches">
+        <div class="seg" role="group" aria-label="Market" id="segMarket">
+          <button type="button" data-m="ae" aria-pressed="true" data-t="mAE">Dubai</button>
+          <button type="button" data-m="sa" aria-pressed="false" data-t="mSA">Saudi Arabia</button>
+        </div>
+        <div class="seg" role="group" aria-label="Calculator" id="segTool">
+          <button type="button" data-tool="rvb" aria-pressed="true" data-t="tRvb">Rent or buy</button>
+          <button type="button" data-tool="aff" aria-pressed="false" data-t="tAff">What can I afford?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENT VS BUY -->
+  <section class="tool" id="rvb">
+    <div class="wrap grid">
+      <form class="panel" id="fRvb" autocomplete="off" onsubmit="return false"></form>
+      <aside class="panel results" id="rRvb" aria-live="polite">
+        <div class="verdict" id="vRvb"></div>
+        <div class="sub-v" id="vRvb2"></div>
+        <div class="duel">
+          <div class="side" id="sBuy"><div class="k" data-t="buyer">If you buy</div><div class="v num" id="nBuy"></div><div class="d" data-t="buyerD">Home value after selling costs, minus what you still owe</div></div>
+          <div class="side" id="sRent"><div class="k" data-t="renter">If you rent</div><div class="v num" id="nRent"></div><div class="d" data-t="renterD">Your day-one cash and monthly savings, invested</div></div>
+        </div>
+        <svg class="chart" id="chart" viewBox="0 0 400 150" role="img" aria-label="Wealth by year"></svg>
+        <div class="legend"><span><i style="background:var(--gold-soft)"></i><span data-t="buyer">If you buy</span></span><span><i style="background:var(--ivory)"></i><span data-t="renter">If you rent</span></span></div>
+        <ul class="stats" id="stRvb"></ul>
+        <div class="share">
+          <button type="button" class="btn btn-ghost share-btn" data-t="share">Copy link to these numbers</button>
+          <span class="copied" hidden data-t="copied">Link copied</span>
+        </div>
+        <p class="note" data-t="rvbNote">Illustrative only. The model compares the two paths month by month: the renter invests what the buyer spends on day one, and the monthly difference between owning and renting costs. It leaves out the Dubai housing fee, insurance, taxes on investment gains and changes in interest rates.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- AFFORDABILITY -->
+  <section class="tool" id="aff" hidden>
+    <div class="wrap grid">
+      <form class="panel" id="fAff" autocomplete="off" onsubmit="return false"></form>
+      <aside class="panel results" id="rAff" aria-live="polite">
+        <div class="verdict" id="vAff"></div>
+        <div class="sub-v" id="vAff2"></div>
+        <ul class="stats" id="stAff"></ul>
+        <div id="stressWrap">
+          <h3 class="h3" data-t="stressH">The valuation stress test</h3>
+          <p class="sub-v" data-t="stressP">Banks lend against the lower of the price and their own valuation. Here's the cash you'd need at your target price if the valuation comes in lower.</p>
+          <table class="st" id="stress"></table>
+        </div>
+        <div class="share">
+          <button type="button" class="btn btn-ghost share-btn" data-t="share">Copy link to these numbers</button>
+          <span class="copied" hidden data-t="copied">Link copied</span>
+        </div>
+        <p class="note" data-t="affNote">Illustrative only. Banks set their own limits within these rules, often lower, and check your full credit record. Fees in the cash figure use the buying costs from the rent or buy calculator.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap extras">
+    <div class="panel card" id="report">
+      <span class="tag" data-t="soon">Coming soon</span>
+      <h2 data-t="repH">Your full report, as a PDF</h2>
+      <p data-t="repP">Year-by-year tables for your numbers, the break-even points, and the assumptions behind them, ready to share with your bank or family.</p>
+      <a class="btn" id="repBtn" href="https://alphadiwan.beehiiv.com" target="_blank" rel="noopener" data-t="repGo">Tell me when it's ready</a>
+    </div>
+    <div class="panel card">
+      <span class="tag" data-t="watchTag">Watch the episodes</span>
+      <h2 data-t="epsH">The thinking behind the numbers</h2>
+      <div class="eps" style="margin-top:16px">
+        <a class="ep-link" href="https://youtu.be/qzUpf2lSS6A" data-en="https://youtu.be/RF_qMLzelGQ" data-ar="https://youtu.be/qzUpf2lSS6A" target="_blank" rel="noopener"><span data-t="ep2">Ep. 02 · Dubai property: rent or buy?</span><small>↗</small></a>
+        <a class="ep-link" href="https://youtu.be/fKmKCZmTB7M" data-en="https://youtu.be/zcXs44Ck5VM" data-ar="https://youtu.be/fKmKCZmTB7M" target="_blank" rel="noopener"><span data-t="ep1">Ep. 01 · Dubai property: 2008 vs today</span><small>↗</small></a>
+        <a href="https://www.youtube.com/@alphadiwan?sub_confirmation=1" target="_blank" rel="noopener"><span data-t="subNow">Subscribe for the next one</span><small>↗</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sources" id="sources">
+    <h2 data-t="srcH">Where the defaults come from</h2>
+    <ol id="srcList"></ol>
+    <p data-t="srcP">Checked on 28 December 2026. Rules, fees and bank offers change, so check the latest with your bank, broker and the official sources before you sign.</p>
+  </section>
+</main>
+
+<div class="sticky" id="sticky"><a href="#" id="stickyLink"><span id="stickyTxt"></span><b data-t="seeRes">See results ↑</b></a></div>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <nav><a href="/" data-t="navHome">Home</a><a href="https://www.youtube.com/@alphadiwan" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/alpha.diwan" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@alphadiwan" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/alphadiwan" target="_blank" rel="noopener">X</a></nav>
+      <span>© 2026 <span data-t="copy">Alpha Diwan</span></span>
+    </div>
+    <p class="legal" data-t="legal">Alpha Diwan publishes educational content only. This calculator gives illustrative estimates, not investment, mortgage, legal or tax advice.</p>
+  </div>
+</footer>
+
+<script>
+// Set this to the report checkout or download link once the paid PDF report exists.
+const REPORT_URL = "";
+
+// ===== text =====
+const T = {
+  navHome:['Home','الرئيسية'], navEps:['Episodes','الحلقات'], navCalc:['Calculator','الحاسبة'],
+  kicker:['Alpha Diwan toolkit','أدوات ألفا ديوان'],
+  h1:['Rent or buy? <em>Run your numbers.</em>','تأجّر ولا تشتري؟ <em>احسبها على نفسك.</em>'],
+  heroP:['Two free calculators for Dubai and Saudi Arabia. Every default comes from a public source listed below, and you can change all of them.','حاسبتين مجانية لدبي والسعودية. كل رقم افتراضي مأخوذ من مصدر منشور تحت، وتقدر تغيّر أي رقم يناسب وضعك.'],
+  mAE:['Dubai','دبي'], mSA:['Saudi Arabia','السعودية'], tRvb:['Rent or buy','إيجار ولا شراء'], tAff:['What can I afford?','كم أقدر أشتري؟'],
+  buyer:['If you buy','لو اشتريت'], renter:['If you rent','لو استأجرت'],
+  buyerD:['Home value after selling costs, minus what you still owe','قيمة البيت بعد تكاليف البيع، ناقص الباقي من التمويل'],
+  renterD:['Your day-one cash and monthly savings, invested','كاش اليوم الأول والفرق الشهري، مستثمرين'],
+  share:['Copy link to these numbers','انسخ رابط أرقامك'], copied:['Link copied','تم نسخ الرابط'],
+  rvbNote:['Illustrative only. The model compares the two paths month by month: the renter invests what the buyer spends on day one, and the monthly difference between owning and renting costs. It leaves out the Dubai housing fee, insurance, taxes on investment gains and changes in interest rates.','للتوضيح فقط. الحاسبة تقارن الطريقين شهر بشهر: المستأجر يستثمر اللي يدفعه المشتري في اليوم الأول، والفرق الشهري بين تكلفة التملك والإيجار. ما تحسب رسوم السكن في دبي، ولا التأمين، ولا ضرائب الأرباح، ولا تغيّر الفايدة.'],
+  stressH:['The valuation stress test','اختبار التقييم'],
+  stressP:["Banks lend against the lower of the price and their own valuation. Here's the cash you'd need at your target price if the valuation comes in lower.",'البنك يموّل على الأقل: السعر أو تقييمه. هذا الكاش اللي تحتاجه على السعر اللي تبيه، لو طلع التقييم أقل.'],
+  affNote:['Illustrative only. Banks set their own limits within these rules, often lower, and check your full credit record. Fees in the cash figure use the buying costs from the rent or buy calculator.','للتوضيح فقط. كل بنك يحط حدوده داخل هالقواعد، وأحياناً أقل، ويشيك على سجلك الائتماني كامل. الرسوم في رقم الكاش مأخوذة من تكاليف الشراء في حاسبة الإيجار ولا الشراء.'],
+  soon:['Coming soon','قريباً'], repH:['Your full report, as a PDF','تقريرك الكامل بصيغة PDF'],
+  repP:['Year-by-year tables for your numbers, the break-even points, and the assumptions behind them, ready to share with your bank or family.','جداول سنة بسنة لأرقامك، ونقطة التعادل، والافتراضات اللي وراها، جاهز تشاركه مع البنك أو الأهل.'],
+  repGo:["Tell me when it's ready",'بلّغني لما يجهز'], repBuy:['Get the full report','احصل على التقرير'],
+  watchTag:['Watch the episodes','شاهد الحلقات'], epsH:['The thinking behind the numbers','الفكرة اللي ورا الأرقام'],
+  ep2:['Ep. 02 · Dubai property: rent or buy?','الحلقة ٢ · عقار دبي: إيجار ولا شراء؟'], ep1:['Ep. 01 · Dubai property: 2008 vs today','الحلقة ١ · عقار دبي: ٢٠٠٨ واليوم'],
+  subNow:['Subscribe for the next one','اشترك عشان توصلك الحلقة الياية'],
+  srcH:['Where the defaults come from','من وين الأرقام الافتراضية'],
+  srcP:['Checked on 28 December 2026. Rules, fees and bank offers change, so check the latest with your bank, broker and the official sources before you sign.','تم التحقق منها في ٢٨ ديسمبر ٢٠٢٦. القوانين والرسوم وعروض البنوك تتغير، فتأكد من آخر شي مع البنك والوسيط والمصادر الرسمية قبل لا توقّع.'],
+  seeRes:['See results ↑','شوف النتيجة ↑'], copy:['Alpha Diwan','ألفا ديوان'],
+  legal:['Alpha Diwan publishes educational content only. This calculator gives illustrative estimates, not investment, mortgage, legal or tax advice.','ألفا ديوان تنشر محتوى تعليمي فقط. هالحاسبة تعطي تقديرات توضيحية، وما هي نصيحة استثمارية ولا تمويلية ولا قانونية ولا ضريبية.'],
+  title:['Rent or buy calculator for Dubai and Saudi Arabia | Alpha Diwan','حاسبة الإيجار أو الشراء لدبي والسعودية | ألفا ديوان'],
+  // groups
+  gHome:['The home','البيت'], gLoan:['The mortgage','التمويل'], gCosts:['Buying costs','تكاليف الشراء'], gOwn:['Yearly costs of owning','تكاليف التملك السنوية'], gAssume:['Your assumptions','افتراضاتك'],
+  gYou:['You','أنت'], gTarget:['A home you have in mind','بيت في بالك'],
+  more:['Fees and assumptions','الرسوم والافتراضات'], reset:['Reset to defaults','رجّع الأرقام الافتراضية'],
+  // fields
+  price:['Price','السعر'], rent:['Rent for the same home, per year','إيجار نفس البيت بالسنة'], years:['Years you plan to stay','كم سنة ناوي تقعد'],
+  buyerType:['Buyer type','نوع المشتري'], down:['Down payment','الدفعة الأولى'], rate:['Interest or profit rate','نسبة الفايدة أو الربح'], tenor:['Loan term','مدة التمويل'],
+  transferAE:['DLD transfer fee','رسوم دائرة الأراضي (DLD)'], transferSA:['Real estate transaction tax (RETT)','ضريبة التصرفات العقارية'],
+  agent:['Agent commission (before VAT)','عمولة الوسيط (قبل الضريبة)'], mreg:['Mortgage registration','تسجيل الرهن'], bank:['Bank processing fee','رسوم البنك'], fixed:['Other fixed fees','رسوم ثابتة ثانية'],
+  svc:['Service charges per year','رسوم الخدمات بالسنة'], mnt:['Maintenance per year','الصيانة بالسنة'],
+  pg:['Home price growth per year','نمو سعر البيت بالسنة'], rg:['Rent growth per year','زيادة الإيجار بالسنة'], inv:['Return on the renter’s investments','عائد استثمارات المستأجر'], sell:['Selling costs when you leave (before VAT)','تكاليف البيع لما تطلع (قبل الضريبة)'],
+  income:['Monthly income (gross)','الدخل الشهري (الإجمالي)'], debts:['Other loan payments per month','أقساط ثانية بالشهر'], cash:['Cash you have saved','الكاش اللي عندك'], reserve:['Emergency money to keep aside','مبلغ للطوارئ تخليه على جنب'], dbr:['Max share of income for all loans (DBR)','أقصى نسبة من الدخل لكل الأقساط'], target:['Target price','السعر اللي تبيه'],
+  yrs:['years','سنة'], perYr:['/yr','بالسنة'], perMo:['/mo','بالشهر'],
+  // help
+  hPriceAE:['Example: a one-bed in Downtown, as in Episode 2','مثال: شقة غرفة في داون تاون، مثل الحلقة ٢'],
+  hRentAE:['Example from Bayut’s H1 2026 report','مثال من تقرير بيوت للنصف الأول ٢٠٢٦'],
+  hPriceSA:['Example figure. Put in the home you’re looking at.','رقم للمثال. حط سعر البيت اللي تشوفه.'],
+  hRentSA:['Example figure. Check Ejar or a portal for the same area.','رقم للمثال. شيك على إيجار أو بوابة عقارية لنفس المنطقة.'],
+  hDown:['Minimum for this buyer: ','الحد الأدنى لهالمشتري: '], hDownLow:['Below the bank minimum for this buyer: ','أقل من الحد الأدنى لهالمشتري: '],
+  hRateAE:['Fixed rates were from about 3.75% in July 2026, and the UAE base rate has risen since','الثابت كان يبدأ من حوالي ٣٫٧٥٪ في يوليو ٢٠٢٦، والفايدة الأساسية ارتفعت بعدها'],
+  hRateSA:['Banks quoted residents about 4.1% to 5% in January 2026','البنوك كانت تعرض على المقيمين من ٤٫١٪ لين ٥٪ في يناير ٢٠٢٦'],
+  hTenorAE:['UAE maximum is 25 years','الحد الأقصى في الإمارات ٢٥ سنة'], hTenorSA:['Some banks go up to 30 years','بعض البنوك توصل لين ٣٠ سنة'],
+  hTransferAE:['4% of the price, usually paid by the buyer','٤٪ من السعر، وعادة يدفعها المشتري'],
+  hTransferSA:['5% of the price. The law puts it on the seller unless the contract says otherwise, so set 0 if the seller pays. Saudi first-home buyers: the state covers it on the first SAR 1 million.','٥٪ من السعر. القانون يحطها على البايع إلا إذا العقد قال غير جذي، فحط صفر لو البايع بيدفعها. للمواطن في أول بيت: الدولة تتحمّلها على أول مليون ريال.'],
+  hAgentAE:['Usually 2%, plus 5% VAT','عادة ٢٪، زايد ٥٪ ضريبة'], hAgentSA:['Capped at 2.5% by the brokerage law, plus 15% VAT','الحد الأقصى ٢٫٥٪ حسب نظام الوساطة، زايد ١٥٪ ضريبة'],
+  hMreg:['0.25% of the loan','٠٫٢٥٪ من مبلغ التمويل'],
+  hBank:['Often 0.5% to 1% of the loan, and some offers waive it','عادة من ٠٫٥٪ لين ١٪ من التمويل، وبعض العروض تلغيها'],
+  hFixedAE:['Trustee office fee (AED 4,200), valuation and title deed fees','رسوم مكتب الأمين (٤٬٢٠٠ درهم)، والتقييم، وسند الملكية'],
+  hFixedSA:['Registration (SAR 1,600) plus a rough allowance for valuation and bank admin','التسجيل (١٬٦٠٠ ريال) ومبلغ تقريبي للتقييم ورسوم البنك'],
+  hSvcAE:['Downtown average is about AED 21 per sq ft; this assumes 850 sq ft','متوسط داون تاون حوالي ٢١ درهم للقدم؛ هني على ٨٥٠ قدم'],
+  hSvcSA:['Set this if your building has an owners’ association fee','حطها لو عمارتك فيها رسوم اتحاد ملاك'],
+  hMnt:['Our assumption. Change it to suit the home.','افتراض منا. غيّره على حسب البيت.'],
+  hPg:['0% means prices stay flat. See the break-even figure on the right.','صفر يعني الأسعار ثابتة. شوف نقطة التعادل في النتيجة.'],
+  hRg:['Our assumption','افتراض منا'], hInv:['Our assumption, as in Episode 2. Long-run share returns, not guaranteed.','افتراض منا، نفس الحلقة ٢. عائد طويل المدى للأسهم، ومو مضمون.'],
+  hSell:['Agent fee when you sell','عمولة الوسيط لما تبيع'],
+  hIncome:['Before deductions, from salary and regular income','قبل الاستقطاعات، من الراتب والدخل الثابت'],
+  hDbrAE:['The Central Bank caps all loan payments at 50% of income','المصرف المركزي يحدد كل الأقساط بـ٥٠٪ من الدخل'],
+  hDbrSA:['55% for most borrowers, up to 65% for Sakani or REDF beneficiaries','٥٥٪ لأغلب الناس، ولين ٦٥٪ لمستفيدي سكني أو صندوق التنمية العقارية'],
+  hReserve:['A few months of spending is a common rule','مصروف كم شهر قاعدة معروفة'],
+  hTarget:['Used for the valuation stress test','نستخدمه في اختبار التقييم'],
+  // buyer types
+  bAEexp1:['Expat, first home','مقيم، أول بيت'], bAEnat1:['UAE national, first home','مواطن إماراتي، أول بيت'], bAEexp2:['Expat, second home or investment','مقيم، بيت ثاني أو استثمار'], bAEnat2:['UAE national, second home or investment','مواطن، بيت ثاني أو استثمار'], bAEoff:['Off-plan purchase (any buyer)','شراء على الخريطة (أي مشتري)'],
+  bSAsa1:['Saudi citizen, first home','مواطن سعودي، أول بيت'], bSAsa2:['Saudi citizen, second home','مواطن سعودي، بيت ثاني'], bSAnon:['Non-Saudi resident','مقيم غير سعودي'],
+  // results
+  vBuy:['After {y} years, buying leaves you about <b>{d}</b> ahead.','بعد {y} سنين، الشراء يخليك متقدّم بحوالي <b>{d}</b>.'],
+  vRent:['After {y} years, renting leaves you about <b>{d}</b> ahead.','بعد {y} سنين، الإيجار يخليك متقدّم بحوالي <b>{d}</b>.'],
+  vEven:['After {y} years, buying and renting come out about even.','بعد {y} سنين، الشراء والإيجار تقريباً متعادلين.'],
+  be:['Buying wins if prices rise more than <b>{p}</b> a year.','الشراء يفوز إذا الأسعار زادت أكثر من <b>{p}</b> بالسنة.'],
+  beNeg:['Buying still wins even if prices fall by up to <b>{p}</b> a year.','الشراء يفوز حتى لو الأسعار نزلت لين <b>{p}</b> بالسنة.'],
+  beHi:['Prices would need to rise more than 15% a year for buying to win.','الأسعار لازم تزيد أكثر من ١٥٪ بالسنة عشان يفوز الشراء.'],
+  beLo:['Buying wins even if prices fall 10% a year.','الشراء يفوز حتى لو الأسعار نزلت ١٠٪ بالسنة.'],
+  sUp:['Cash on day one','الكاش في اليوم الأول'], sUpD:['of which fees you won’t get back','منها رسوم ما ترجع'], sPay:['Monthly mortgage payment','القسط الشهري'],
+  sInt:['Interest or profit paid over {y} years','الفايدة أو الربح المدفوع خلال {y} سنين'], sOwnY1:['Cost of owning, year one','تكلفة التملك، أول سنة'], sRentY1:['Rent, year one','الإيجار، أول سنة'],
+  sPtr:['Price ÷ a year’s rent','السعر ÷ إيجار سنة'], ptrLo:['Under 15: buying usually looks better','أقل من ١٥: الشراء عادة أفضل'], ptrMid:['15 to 20: it depends on growth and how long you stay','من ١٥ لين ٢٠: على حسب النمو وكم بتقعد'], ptrHi:['Over 20: renting usually looks better','أكثر من ٢٠: الإيجار عادة أفضل'],
+  sAhead:['When buying pulls ahead','متى يتقدّم الشراء'], sAheadYr:['Year {n}','السنة {n}'], sAheadNo:['Not within {y} years','مو خلال {y} سنين'],
+  aMax:['You could look at homes up to about <b>{p}</b>.','تقدر تدوّر على بيوت لين حوالي <b>{p}</b>.'],
+  aNone:['With these numbers, there’s no room for a mortgage payment yet.','بهالأرقام، ما في مجال لقسط تمويل حالياً.'],
+  aIncome:['Your income sets the limit here, through the cap on monthly payments.','دخلك هو اللي يحدد هني، بسبب سقف الأقساط الشهرية.'],
+  aCash:['Your cash sets the limit here: the down payment and fees.','الكاش هو اللي يحدد هني: الدفعة الأولى والرسوم.'],
+  aLoan:['Largest loan','أكبر تمويل'], aPayMax:['Monthly payment at that loan','القسط الشهري لهالتمويل'], aCashNeed:['Cash needed, fees included','الكاش المطلوب مع الرسوم'], aCashAvail:['Cash you can use (after emergency money)','الكاش اللي تقدر تستخدمه (بعد مبلغ الطوارئ)'],
+  aTarget:['At your target price','على السعر اللي تبيه'], aTPay:['Monthly payment','القسط الشهري'], aTDbr:['Share of income on all loans','نسبة الأقساط من الدخل'], aLtv:['Bank can lend up to','البنك يموّل لين'],
+  thVal:['Valuation','التقييم'], thLoan:['Loan','التمويل'], thCash:['Cash needed','الكاش المطلوب'], thGap:['Your position','وضعك'],
+  atPrice:['At the price','على السعر'], lower5:['5% lower','أقل ٥٪'], lower10:['10% lower','أقل ١٠٪'], short:['Short by {x}','ناقصك {x}'], ok:['Covered','مغطّى'],
+  stickyRvb:['{w} ahead by {d}','{w} متقدّم بـ{d}'], stickyAff:['Up to about {p}','لين حوالي {p}'], wBuy:['Buying','الشراء'], wRent:['Renting','الإيجار'], wEven:['About even','تقريباً متعادلين'],
+  cur_ae:['AED','درهم'], cur_sa:['SAR','ريال'],
+  incomeLimit:['income','الدخل'],
+};
+
+// ===== sources =====
+const SRC = {
+  cbuae:{u:'https://rulebook.centralbank.ae/node/2856', en:'Central Bank of the UAE, mortgage loan regulations: loan-to-value limits, 25-year maximum, 50% debt burden cap', ar:'مصرف الإمارات المركزي، أنظمة القروض العقارية: نسب التمويل، والحد الأقصى ٢٥ سنة، وسقف الأقساط ٥٠٪'},
+  bayutCost:{u:'https://www.bayut.com/mybayut/cost-buying-property-dubai/', en:'Bayut, total cost of buying property in Dubai (updated 25 Nov 2026): 4% DLD, trustee fee, 0.25% mortgage registration, 2% agent + VAT, bank fees', ar:'بيوت، تكلفة شراء عقار في دبي (محدّث ٢٥ نوفمبر ٢٠٢٦): ٤٪ دائرة الأراضي، ورسوم الأمين، و٠٫٢٥٪ تسجيل الرهن، و٢٪ للوسيط مع الضريبة، ورسوم البنك'},
+  ktRates:{u:'https://www.khaleejtimes.com/business-technology-review/dubai-homebuyers-in-2026-turn-to-fixed-rate-mortgages-as-banks-tighten-scrutiny', en:'Khaleej Times, 12 Jul 2026: UAE fixed mortgage rates from about 3.75%', ar:'خليج تايمز، ١٢ يوليو ٢٠٢٦: الفايدة الثابتة في الإمارات تبدأ من حوالي ٣٫٧٥٪'},
+  ktBase:{u:'https://www.khaleejtimes.com/uae-borrowers-prepare-for-higher-loan-costs-into-2028', en:'Khaleej Times, 16 Nov 2026: UAE base rate up to 3.90% in September, with a further rise expected', ar:'خليج تايمز، ١٦ نوفمبر ٢٠٢٦: الفايدة الأساسية في الإمارات ارتفعت لـ٣٫٩٠٪ في سبتمبر، ومتوقع زيادة ثانية'},
+  bayutRent:{u:'https://www.bayut.com/mybayut/dubai-rental-market-report-h1-2026', en:'Bayut, Dubai rental market report H1 2026: Downtown one-bed rent about AED 133,000', ar:'بيوت، تقرير الإيجارات في دبي للنصف الأول ٢٠٢٦: إيجار غرفة في داون تاون حوالي ١٣٣ ألف درهم'},
+  westgate:{u:'https://westgatedubai.com/why-jvc-outperforming-downtown-rental-yields/', en:'Westgate: Downtown one-bed prices of AED 2.2 to 2.8 million', ar:'ويستغيت: أسعار غرفة في داون تاون من ٢٫٢ لين ٢٫٨ مليون درهم'},
+  christies:{u:'https://www.christiesrealestatedubai.com/the-journal/dubai-service-charges-guide/', en:'Christie’s, Dubai service charges guide 2026: Downtown about AED 21 per sq ft', ar:'كريستيز، دليل رسوم الخدمات في دبي ٢٠٢٦: داون تاون حوالي ٢١ درهم للقدم'},
+  samaLtv:{u:'https://rulebook.sama.gov.sa/en/node/5410', en:'Saudi Central Bank (SAMA): up to 90% financing for a citizen’s first home, 70% for a second home', ar:'البنك المركزي السعودي (ساما): تمويل لين ٩٠٪ لأول مسكن للمواطن، و٧٠٪ للمسكن الثاني'},
+  aqar:{u:'https://sa.aqar.fm/blog/en/real-estate-news/real-estate-loan-in-saudi-arabia-types-conditions-rates-and-application-steps', en:'Aqar, 5 May 2026: total loan payments up to 55% of income, 65% for Ministry of Housing or REDF beneficiaries', ar:'عقار، ٥ مايو ٢٠٢٦: الأقساط لين ٥٥٪ من الدخل، و٦٥٪ لمستفيدي وزارة الإسكان أو صندوق التنمية العقارية'},
+  arabnews:{u:'https://www.arabnews.com/node/2628525', en:'Arab News, 7 Jan 2026: Saudi banks offer residents 4.10% to 4.99%; some ask foreign buyers for 30% down', ar:'عرب نيوز، ٧ يناير ٢٠٢٦: البنوك السعودية تعرض على المقيمين من ٤٫١٠٪ لين ٤٫٩٩٪؛ وبعضها يطلب دفعة أولى ٣٠٪ من الأجانب'},
+  trowers:{u:'https://www.trowers.com/insights/2026/july/saudi-arabia-real-estate-transactions-taxes-and-fees', en:'Trowers & Hamlins, 21 Jul 2026: 5% RETT, brokerage capped at 2.5%, SAR 1,600 registration fee', ar:'تراورز آند هاملينز، ٢١ يوليو ٢٠٢٦: ضريبة التصرفات ٥٪، وعمولة الوساطة لين ٢٫٥٪، ورسوم تسجيل ١٬٦٠٠ ريال'},
+  bayutSA:{u:'https://www.bayut.sa/blog/en/invest-in-saudi/property-buying-costs-saudi-arabia/', en:'Bayut Saudi, 18 Aug 2026: the state bears RETT on a citizen’s first home up to SAR 1 million', ar:'بيوت السعودية، ١٨ أغسطس ٢٠٢٦: الدولة تتحمّل ضريبة التصرفات على أول مسكن للمواطن لين مليون ريال'},
+  ep2:{u:'https://youtu.be/qzUpf2lSS6A', en:'Alpha Diwan Episode 2: the same Downtown example, with 7% investment return', ar:'ألفا ديوان، الحلقة ٢: نفس مثال داون تاون، وعائد استثمار ٧٪'},
+};
+const SRC_ORDER = {ae:['cbuae','bayutCost','ktRates','ktBase','bayutRent','westgate','christies','ep2'], sa:['samaLtv','aqar','arabnews','trowers','bayutSA','ep2']};
+
+// ===== markets =====
+const LTV = {
+  ae:{exp1:p=>p<=5e6?.80:.70, nat1:p=>p<=5e6?.85:.75, exp2:()=>.60, nat2:()=>.65, off:()=>.50},
+  sa:{sa1:()=>.90, sa2:()=>.70, non:()=>.70},
+};
+const BUYERS = {ae:['exp1','nat1','exp2','nat2','off'], sa:['sa1','sa2','non']};
+const VAT = {ae:.05, sa:.15};
+const DEF = {
+  ae:{price:2400000, rent:133000, years:10, buyer:'exp1', down:20, rate:4, tenor:25, transfer:4, agent:2, mreg:0.25, bank:0, fixed:7500, svc:17850, mnt:5000, pg:0, rg:0, inv:7, sell:2,
+      income:45000, debts:0, cash:700000, reserve:60000, dbr:50, target:2400000},
+  sa:{price:1000000, rent:55000, years:10, buyer:'sa1', down:10, rate:4.6, tenor:25, transfer:5, agent:2.5, mreg:0, bank:0, fixed:5000, svc:0, mnt:5000, pg:0, rg:0, inv:7, sell:2.5,
+      income:25000, debts:0, cash:200000, reserve:50000, dbr:55, target:1000000},
+};
+
+// field specs: [key, unit, helpKey(s) by market, source ids by market]
+const RVB = [
+  {g:'gHome', f:[
+    ['price','cur',{ae:'hPriceAE',sa:'hPriceSA'},{ae:['westgate']}],
+    ['rent','curYr',{ae:'hRentAE',sa:'hRentSA'},{ae:['bayutRent']}],
+    ['years','yrs'],
+  ]},
+  {g:'gLoan', f:[
+    ['buyer','sel',null,{ae:['cbuae'],sa:['samaLtv','arabnews']},'wide'],
+    ['down','pct','down',{ae:['cbuae'],sa:['samaLtv']}],
+    ['rate','pct',{ae:'hRateAE',sa:'hRateSA'},{ae:['ktRates','ktBase'],sa:['arabnews']}],
+    ['tenor','yrs',{ae:'hTenorAE',sa:'hTenorSA'},{ae:['cbuae']}],
+  ]},
+  {g:'gCosts', more:true, f:[
+    ['transfer','pct',{ae:'hTransferAE',sa:'hTransferSA'},{ae:['bayutCost'],sa:['trowers','bayutSA']},'wide'],
+    ['agent','pct',{ae:'hAgentAE',sa:'hAgentSA'},{ae:['bayutCost'],sa:['trowers']}],
+    ['mreg','pct',{ae:'hMreg'},{ae:['bayutCost']}],
+    ['bank','pct',{ae:'hBank',sa:'hBank'},{ae:['bayutCost']}],
+    ['fixed','cur',{ae:'hFixedAE',sa:'hFixedSA'},{ae:['bayutCost'],sa:['trowers']}],
+  ]},
+  {g:'gOwn', more:true, f:[
+    ['svc','curYr',{ae:'hSvcAE',sa:'hSvcSA'},{ae:['christies']}],
+    ['mnt','curYr',{ae:'hMnt',sa:'hMnt'}],
+  ]},
+  {g:'gAssume', more:true, f:[
+    ['pg','pct',{ae:'hPg',sa:'hPg'}],
+    ['rg','pct',{ae:'hRg',sa:'hRg'}],
+    ['inv','pct',{ae:'hInv',sa:'hInv'},{ae:['ep2'],sa:['ep2']}],
+    ['sell','pct',{ae:'hSell',sa:'hSell'}],
+  ]},
+];
+const AFF = [
+  {g:'gYou', f:[
+    ['buyer','sel',null,{ae:['cbuae'],sa:['samaLtv','arabnews']},'wide'],
+    ['income','curMo',{ae:'hIncome',sa:'hIncome'}],
+    ['debts','curMo'],
+    ['cash','cur'],
+    ['reserve','cur',{ae:'hReserve',sa:'hReserve'}],
+  ]},
+  {g:'gLoan', f:[
+    ['rate','pct',{ae:'hRateAE',sa:'hRateSA'},{ae:['ktRates','ktBase'],sa:['arabnews']}],
+    ['tenor','yrs',{ae:'hTenorAE',sa:'hTenorSA'},{ae:['cbuae']}],
+    ['dbr','pct',{ae:'hDbrAE',sa:'hDbrSA'},{ae:['cbuae'],sa:['aqar']},'wide'],
+  ]},
+  {g:'gTarget', f:[
+    ['target','cur',{ae:'hTarget',sa:'hTarget'},null,'wide'],
+  ]},
+];
+
+// ===== state =====
+const qs = new URLSearchParams(location.search);
+let lang = 'ar';
+try { const s = localStorage.getItem('ad-lang'); if (s === 'en' || s === 'ar') lang = s; } catch(e){}
+if (location.hash === '#en' || qs.get('lang') === 'en') lang = 'en';
+if (location.hash === '#ar' || qs.get('lang') === 'ar') lang = 'ar';
+let market = qs.get('m') === 'sa' ? 'sa' : 'ae';
+let tool = qs.get('t') === 'aff' ? 'aff' : 'rvb';
+const state = {ae:{...DEF.ae}, sa:{...DEF.sa}};
+const edited = {ae:new Set(), sa:new Set()};
+// values from a shared link
+for (const [k, v] of qs){
+  if (!(k in DEF[market])) continue;
+  if (k === 'buyer'){ if (BUYERS[market].includes(v)){ state[market].buyer = v; edited[market].add(k); } continue; }
+  const n = parseFloat(v); if (isFinite(n)){ state[market][k] = n; edited[market].add(k); }
+}
+
+const tx = k => (T[k] ? T[k][lang === 'ar' ? 1 : 0] : k);
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const fmtN = (n, dp=0) => (Math.round(n * 10**dp) / 10**dp).toLocaleString('en-US', {minimumFractionDigits:0, maximumFractionDigits:dp});
+const cur = () => tx('cur_' + market);
+const money = n => lang === 'ar' ? `${fmtN(n)} ${cur()}` : `${cur()} ${fmtN(n)}`;
+const short = n => { const a = Math.abs(n), s = n < 0 ? '-' : '';
+  if (a >= 1e6) return s + (lang === 'ar' ? `${fmtN(a/1e6, 2)} مليون ${cur()}` : `${cur()} ${fmtN(a/1e6, 2)}M`);
+  if (a >= 1e4) return s + (lang === 'ar' ? `${fmtN(a/1e3)} ألف ${cur()}` : `${cur()} ${fmtN(a/1e3)}k`);
+  return s + money(a); };
+const pct = (n, dp=1) => fmtN(n, dp) + '%';
+const parse = s => { s = String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g, '.').replace(/[,،٬\s]/g, ''); const n = parseFloat(s); return isFinite(n) ? n : NaN; };
+
+// ===== form building =====
+function unitLabel(u){
+  if (u === 'cur') return cur(); if (u === 'curYr') return cur() + ' ' + tx('perYr'); if (u === 'curMo') return cur() + ' ' + tx('perMo');
+  if (u === 'pct') return '%'; if (u === 'yrs') return tx('yrs'); return '';
+}
+function srcSup(ids){
+  if (!ids) return '';
+  const order = SRC_ORDER[market];
+  return ids.filter(id => order.includes(id)).map(id => `<sup class="s"><a href="#src-${id}">[${order.indexOf(id) + 1}]</a></sup>`).join('');
+}
+function fieldHTML(spec, px){
+  const [k, u, help, src, wide] = spec;
+  if (market === 'sa' && k === 'mreg') return '';
+  const label = k === 'transfer' ? tx(market === 'ae' ? 'transferAE' : 'transferSA') : tx(k === 'buyer' ? 'buyerType' : k);
+  const sup = srcSup(src && src[market]);
+  const h = help === 'down' ? '' : (help && help[market] ? tx(help[market]) : '');
+  let ctrl;
+  if (u === 'sel'){
+    ctrl = `<select id="${px}-${k}" data-k="${k}">${BUYERS[market].map(b => `<option value="${b}">${tx('b' + market.toUpperCase() + b)}</option>`).join('')}</select>`;
+  } else {
+    ctrl = `<input id="${px}-${k}" data-k="${k}" class="n" inputmode="decimal" enterkeyhint="done"><span class="u">${unitLabel(u)}</span>`;
+  }
+  return `<div class="f ${wide ? 'wide' : ''}" data-f="${k}"><label for="${px}-${k}">${label}${sup}</label><div class="box">${ctrl}</div><small id="${px}-h-${k}">${h}</small></div>`;
+}
+function buildForm(formId, groups){
+  const main = [], more = [];
+  for (const g of groups){
+    const html = `<div class="grp"><div class="grp-h">${tx(g.g)}</div><div class="fields">${g.f.map(sp => fieldHTML(sp, formId)).join('')}</div></div>`;
+    (g.more ? more : main).push(html);
+  }
+  const f = document.getElementById(formId);
+  const wasOpen = f.querySelector('details.more')?.open;
+  f.innerHTML = main.join('') + (more.length ? `<details class="more"${wasOpen ? ' open' : ''}><summary>${tx('more')}</summary><div class="inner">${more.join('')}</div></details>` : '') + `<button type="button" class="reset">${tx('reset')}</button>`;
+  f.querySelectorAll('[data-k]').forEach(el => {
+    const k = el.dataset.k;
+    setVal(el, state[market][k]);
+    if (edited[market].has(k)) el.closest('.f').classList.add('edited');
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => onEdit(el));
+    if (el.tagName === 'INPUT') el.addEventListener('blur', () => setVal(el, state[market][k]));
+  });
+  f.querySelector('.reset').addEventListener('click', () => { state[market] = {...DEF[market]}; edited[market].clear(); render(true); });
+}
+function setVal(el, v){
+  if (el.tagName === 'SELECT'){ el.value = v; return; }
+  const k = el.dataset.k, big = ['price','rent','fixed','svc','mnt','income','debts','cash','reserve','target'].includes(k);
+  el.value = big ? fmtN(v) : String(Math.round(v * 1000) / 1000);
+}
+function onEdit(el){
+  const k = el.dataset.k, s = state[market];
+  if (el.tagName === 'SELECT'){
+    s[k] = el.value;
+    // move the down payment to the new buyer's minimum unless the user set it
+    if (!edited[market].has('down')) s.down = Math.round((1 - LTV[market][s.buyer](s.price)) * 1000) / 10;
+    if (market === 'sa' && !edited[market].has('transfer')) s.transfer = 5;
+    edited[market].add(k); render(true); return;
+  }
+  const n = parse(el.value); if (!isFinite(n) || n < 0) return;
+  s[k] = n; edited[market].add(k); el.closest('.f').classList.add('edited');
+  if (k === 'price' && !edited[market].has('down')) { s.down = Math.round((1 - LTV[market][s.buyer](n)) * 1000) / 10; document.querySelectorAll('[data-k=down]').forEach(x => setVal(x, s.down)); }
+  compute();
+}
+
+// ===== maths =====
+function payment(L, rate, years){ const r = rate / 1200, n = Math.round(years * 12); if (L <= 0 || n <= 0) return 0; return r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n; }
+function pvOf(pay, rate, years){ const r = rate / 1200, n = Math.round(years * 12); if (pay <= 0) return 0; return r ? pay * (1 - Math.pow(1 + r, -n)) / r : pay * n; }
+function transferAmt(s, P){
+  let base = P;
+  if (market === 'sa' && s.buyer === 'sa1') base = Math.max(0, P - 1e6);
+  return base * s.transfer / 100;
+}
+function fees(s, P, L){
+  return transferAmt(s, P) + P * s.agent / 100 * (1 + VAT[market]) + L * ((market === 'ae' ? s.mreg : 0) + s.bank) / 100 + s.fixed;
+}
+function rentVsBuy(s, pgOverride){
+  const P = s.price, d = Math.min(100, s.down) / 100, L = P * (1 - d), r = s.rate / 1200, n = Math.round(s.tenor * 12);
+  const pay = payment(L, s.rate, s.tenor), feeAmt = fees(s, P, L), up = P * d + feeAmt;
+  const pg = (pgOverride ?? s.pg) / 100, rg = s.rg / 100, i = s.inv / 1200, H = Math.max(1, Math.round(s.years)) * 12, sellC = s.sell / 100 * (1 + VAT[market]);
+  let bal = L, port = up, interest = 0; const yb = [P * (1 - sellC) - L], yr = [up];
+  for (let m = 1; m <= H; m++){
+    const y = Math.floor((m - 1) / 12);
+    let p = 0;
+    if (m <= n && bal > 0.005){ const it = bal * r; interest += it; p = Math.min(pay, bal + it); bal = bal + it - p; }
+    const own = p + (s.svc + s.mnt) / 12, rent = s.rent / 12 * Math.pow(1 + rg, y);
+    port = port * (1 + i) + (own - rent);
+    if (m % 12 === 0){ const yy = m / 12; yb.push(P * Math.pow(1 + pg, yy) * (1 - sellC) - bal); yr.push(port); }
+  }
+  return {pay, up, feeAmt, interest, buyer: yb[yb.length - 1], renter: port, yb, yr, L};
+}
+function breakEven(s){
+  const f = g => { const o = rentVsBuy(s, g); return o.buyer - o.renter; };
+  let lo = -10, hi = 15;
+  if (f(hi) < 0) return {hi:true}; if (f(lo) > 0) return {lo:true};
+  for (let k = 0; k < 60; k++){ const mid = (lo + hi) / 2; if (f(mid) > 0) hi = mid; else lo = mid; }
+  return {g:(lo + hi) / 2};
+}
+
+// ===== render: rent vs buy =====
+function computeRvb(){
+  const s = state[market], o = rentVsBuy(s), y = Math.round(s.years), diff = o.buyer - o.renter;
+  const tol = Math.max(5000, s.price * 0.005);
+  const v = Math.abs(diff) < tol ? fill(tx('vEven'), {y}) : fill(tx(diff > 0 ? 'vBuy' : 'vRent'), {y, d:short(Math.abs(diff))});
+  document.getElementById('vRvb').innerHTML = v;
+  const be = breakEven(s);
+  document.getElementById('vRvb2').innerHTML = be.hi ? tx('beHi') : be.lo ? tx('beLo') : be.g >= 0 ? fill(tx('be'), {p:pct(be.g)}) : fill(tx('beNeg'), {p:pct(-be.g)});
+  document.getElementById('nBuy').innerHTML = short(o.buyer);
+  document.getElementById('nRent').innerHTML = short(o.renter);
+  document.getElementById('sBuy').classList.toggle('win', diff > tol);
+  document.getElementById('sRent').classList.toggle('win', diff < -tol);
+  // down payment hint
+  const minD = (1 - LTV[market][s.buyer](s.price)) * 100, h = document.getElementById('fRvb-h-down');
+  if (h){ const low = s.down + 1e-9 < minD; h.textContent = tx(low ? 'hDownLow' : 'hDown') + pct(minD, 0); h.classList.toggle('warn', low); }
+  // year buying pulls ahead
+  let ahead = -1; for (let k = 1; k < o.yb.length; k++) if (o.yb[k] >= o.yr[k]) { ahead = k; break; }
+  const ptr = s.rent > 0 ? s.price / s.rent : 0, ptrBand = ptr < 15 ? 'ptrLo' : ptr <= 20 ? 'ptrMid' : 'ptrHi';
+  const ptrPos = Math.max(0, Math.min(100, (ptr - 8) / 20 * 100));
+  const own1 = o.pay * 12 + s.svc + s.mnt;
+  document.getElementById('stRvb').innerHTML = [
+    `<li><span class="k">${tx('sUp')}</span><span class="v num">${money(o.up)}</span><span class="k">${tx('sUpD')} ${money(o.feeAmt)}</span></li>`,
+    `<li><span class="k">${tx('sPay')}</span><span class="v num">${money(o.pay)}</span></li>`,
+    `<li><span class="k">${tx('sOwnY1')}</span><span class="v num">${money(own1)}</span></li>`,
+    `<li><span class="k">${tx('sRentY1')}</span><span class="v num">${money(s.rent)}</span></li>`,
+    `<li><span class="k">${fill(tx('sInt'), {y})}</span><span class="v num">${money(o.interest)}</span></li>`,
+    `<li><span class="k">${tx('sAhead')}</span><span class="v num">${ahead > 0 ? fill(tx('sAheadYr'), {n:ahead}) : fill(tx('sAheadNo'), {y})}</span></li>`,
+    `<li class="wide"><span class="k">${tx('sPtr')}</span><span class="v num">${fmtN(ptr, 1)}</span><div class="ptr"><b style="left:${ptrPos}%"></b></div><span class="k" style="margin-top:6px">${tx(ptrBand)}</span></li>`,
+  ].join('');
+  drawChart(o.yb, o.yr);
+  const w = Math.abs(diff) < tol ? tx('wEven') : tx(diff > 0 ? 'wBuy' : 'wRent');
+  document.getElementById('stickyTxt').textContent = Math.abs(diff) < tol ? w : fill(tx('stickyRvb'), {w, d:short(Math.abs(diff))});
+}
+function drawChart(a, b){
+  const W = 400, H = 150, pl = 4, pr = 4, pt = 10, pb = 18, all = a.concat(b);
+  let mn = Math.min(0, ...all), mx = Math.max(...all); if (mx === mn) mx = mn + 1;
+  const X = i => pl + i / (a.length - 1) * (W - pl - pr), Y = v => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
+  const rtl = lang === 'ar', xx = i => rtl ? W - X(i) : X(i);
+  const line = arr => arr.map((v, i) => `${i ? 'L' : 'M'}${xx(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const zero = mn < 0 ? `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(239,226,199,.15)" stroke-dasharray="3 3"/>` : '';
+  const ticks = []; const step = a.length - 1 > 12 ? 5 : a.length - 1 > 6 ? 2 : 1;
+  for (let i = 0; i < a.length; i += step) ticks.push(`<text x="${xx(i)}" y="${H - 4}" text-anchor="middle">${i}</text>`);
+  document.getElementById('chart').innerHTML = `<line x1="0" x2="${W}" y1="${H - pb}" y2="${H - pb}" stroke="rgba(239,226,199,.12)"/>${zero}
+    <path d="${line(b)}" fill="none" stroke="#EFE2C7" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${line(a)}" fill="none" stroke="#D9756D" stroke-width="2.4" stroke-linejoin="round"/>${ticks.join('')}`;
+}
+
+// ===== render: affordability =====
+function computeAff(){
+  const s = state[market], ltvF = LTV[market][s.buyer];
+  const maxPay = s.income * s.dbr / 100 - s.debts, loanCap = pvOf(maxPay, s.rate, s.tenor), avail = Math.max(0, s.cash - s.reserve);
+  const loanAt = (P, V = P) => Math.min(ltvF(P) * Math.min(P, V), loanCap);
+  const need = (P, V = P) => { const L = loanAt(P, V); return P - L + fees(s, P, L); };
+  let lo = 0, hi = 2e8;
+  for (let k = 0; k < 80; k++){ const mid = (lo + hi) / 2; if (need(mid) <= avail) lo = mid; else hi = mid; }
+  const Pm = lo, Lm = loanAt(Pm);
+  const v = document.getElementById('vAff'), v2 = document.getElementById('vAff2');
+  if (maxPay <= 0 || Pm < 1000){
+    v.innerHTML = tx('aNone'); v2.textContent = '';
+  } else {
+    v.innerHTML = fill(tx('aMax'), {p:short(Pm)});
+    const incomeBinds = Lm < ltvF(Pm) * Pm - 1;
+    v2.textContent = tx(incomeBinds ? 'aIncome' : 'aCash');
+  }
+  const T0 = s.target, LT = loanAt(T0), payT = payment(LT, s.rate, s.tenor), dbrT = s.income > 0 ? (payT + s.debts) / s.income * 100 : 0;
+  document.getElementById('stAff').innerHTML = [
+    `<li><span class="k">${tx('aLoan')}</span><span class="v num">${money(Math.max(0, Lm))}</span></li>`,
+    `<li><span class="k">${tx('aPayMax')}</span><span class="v num">${money(payment(Lm, s.rate, s.tenor))}</span></li>`,
+    `<li><span class="k">${tx('aCashNeed')}</span><span class="v num">${money(need(Pm))}</span></li>`,
+    `<li><span class="k">${tx('aCashAvail')}</span><span class="v num">${money(avail)}</span></li>`,
+    `<li class="wide"><span class="k">${tx('aTarget')}: ${money(T0)}</span></li>`,
+    `<li><span class="k">${tx('aTPay')}</span><span class="v num">${money(payT)}</span></li>`,
+    `<li><span class="k">${tx('aTDbr')}</span><span class="v num" style="${dbrT > s.dbr + 0.05 ? 'color:#E8A87C' : ''}">${pct(dbrT)}</span></li>`,
+    `<li class="wide"><span class="k">${tx('aLtv')}</span><span class="v num">${pct(ltvF(T0) * 100, 0)}</span></li>`,
+  ].join('');
+  const rows = [[1, 'atPrice'], [.95, 'lower5'], [.9, 'lower10']].map(([f, lab]) => {
+    const V = T0 * f, L = loanAt(T0, V), c = T0 - L + fees(s, T0, L), gap = avail - c;
+    return `<tr><td>${tx(lab)}<br><small style="color:var(--ivory-faint)">${short(V)}</small></td><td class="num">${short(L)}</td><td class="num">${short(c)}</td><td class="${gap < 0 ? 'short' : 'ok'}">${gap < 0 ? fill(tx('short'), {x:short(-gap)}) : tx('ok')}</td></tr>`;
+  }).join('');
+  document.getElementById('stress').innerHTML = `<tr><th>${tx('thVal')}</th><th>${tx('thLoan')}</th><th>${tx('thCash')}</th><th>${tx('thGap')}</th></tr>${rows}`;
+  document.getElementById('stickyTxt').textContent = maxPay <= 0 ? '' : fill(tx('stickyAff'), {p:short(Pm)});
+}
+
+// ===== wiring =====
+function compute(){ tool === 'rvb' ? computeRvb() : computeAff(); }
+function render(rebuild){
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = tx('title');
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = tx(el.dataset.t); });
+  document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('.ep-link').forEach(a => a.href = lang === 'ar' ? a.dataset.ar : a.dataset.en);
+  document.querySelectorAll('#segMarket button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === market));
+  document.querySelectorAll('#segTool button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === tool));
+  document.getElementById('rvb').hidden = tool !== 'rvb'; document.getElementById('aff').hidden = tool !== 'aff';
+  if (REPORT_URL){ const r = document.getElementById('repBtn'); r.href = REPORT_URL; r.textContent = tx('repBuy'); document.querySelector('#report .tag').hidden = true; }
+  if (rebuild !== false){ buildForm('fRvb', RVB); buildForm('fAff', AFF); }
+  document.getElementById('srcList').innerHTML = SRC_ORDER[market].map(id => `<li id="src-${id}"><a href="${SRC[id].u}" target="_blank" rel="noopener">${SRC[id][lang]}</a></li>`).join('');
+  compute();
+}
+document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('ad-lang', lang); } catch(e){} render(); });
+document.querySelectorAll('#segMarket button').forEach(b => b.addEventListener('click', () => { market = b.dataset.m; render(); }));
+document.querySelectorAll('#segTool button').forEach(b => b.addEventListener('click', () => { tool = b.dataset.tool; render(); }));
+document.querySelectorAll('.share-btn').forEach(btn => btn.addEventListener('click', async () => {
+  const p = new URLSearchParams({m:market, t:tool, lang});
+  for (const k of edited[market]) p.set(k, state[market][k]);
+  const url = location.origin + location.pathname + '?' + p.toString();
+  try { await navigator.clipboard.writeText(url); } catch(e){ prompt('', url); return; }
+  const c = btn.parentElement.querySelector('.copied'); c.hidden = false; setTimeout(() => c.hidden = true, 2200);
+}));
+// mobile summary bar: shows while the results panel is off screen
+const sticky = document.getElementById('sticky');
+document.getElementById('stickyLink').addEventListener('click', e => { e.preventDefault(); document.getElementById(tool === 'rvb' ? 'rRvb' : 'rAff').scrollIntoView({behavior:'smooth', block:'start'}); });
+const vis = {};
+const updSticky = () => sticky.classList.toggle('on', !vis[tool === 'rvb' ? 'rRvb' : 'rAff'] && scrollY > 200 && !!document.getElementById('stickyTxt').textContent);
+const io = new IntersectionObserver(es => { es.forEach(x => vis[x.target.id] = x.isIntersecting); updSticky(); }, {threshold:0.05});
+['rRvb','rAff'].forEach(id => io.observe(document.getElementById(id)));
+addEventListener('scroll', updSticky, {passive:true});
+render();
+</script>
+</body>
+</html>
